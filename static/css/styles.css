@@ -1,0 +1,164 @@
+/* ═══════════════════════════════════════════════════════════════
+   Gradient M Voice Interview — styles.css
+   Animations are used directly by app.js — do NOT rename them.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Pulse ring (microphone active indicator) ── */
+@keyframes pulse-ring {
+  0%          { transform: scale(.33); }
+  80%, 100%   { opacity: 0; }
+}
+.pulse-animation {
+  animation: pulse-ring 1.25s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* ── Blob (background decorations) ── */
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25%       { transform: translate(20px, -50px) scale(1.1); }
+  50%       { transform: translate(-20px, 20px) scale(0.9); }
+  75%       { transform: translate(50px, 50px) scale(1.05); }
+}
+.animate-blob           { animation: blob 7s infinite; }
+.animation-delay-2000   { animation-delay: 2s; }
+.animation-delay-4000   { animation-delay: 4s; }
+.animation-delay-6000   { animation-delay: 6s; }
+
+/* ── Spin slow ── */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.animate-spin-slow { animation: spin-slow 20s linear infinite; }
+
+/* ── Bounce slow ── */
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-20px); }
+}
+.animate-bounce-slow { animation: bounce-slow 3s ease-in-out infinite; }
+
+/* ── Float ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-30px); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+/* ── Fade up (used in welcome/setup cards) ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { opacity: 0; animation: fadeUp .5s ease both; }
+
+/* ═══════════════════════════════════════════════════════════════
+   Dark Mode — updated to Gradient M navy/orange palette
+   ═══════════════════════════════════════════════════════════════ */
+
+body.dark-mode {
+  background: #1C2B3A;
+  color: #E2E8F0;
+}
+
+/* Root background in dark mode */
+body.dark-mode #root {
+  background: linear-gradient(145deg, #1C2B3A 0%, #2D3E50 50%, #1C2B3A 100%) !important;
+}
+
+/* Cards, panels, white surfaces */
+body.dark-mode .bg-white\/90,
+body.dark-mode .bg-white\/95,
+body.dark-mode .bg-white {
+  background-color: rgba(28, 43, 58, 0.95) !important;
+  color: #E2E8F0 !important;
+  border-color: rgba(247, 148, 29, 0.2) !important;
+}
+
+/* Form inputs */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background: rgba(28, 43, 58, 0.85) !important;
+  color: #E2E8F0 !important;
+  border-color: rgba(247, 148, 29, 0.35) !important;
+}
+body.dark-mode input:focus,
+body.dark-mode textarea:focus,
+body.dark-mode select:focus {
+  border-color: #F7941D !important;
+  box-shadow: 0 0 0 3px rgba(247, 148, 29, 0.15) !important;
+}
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #64748B !important;
+}
+
+/* Text */
+body.dark-mode label,
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode p {
+  color: #CBD5E1 !important;
+}
+
+/* Buttons (non-primary) */
+body.dark-mode button:not(#themeToggle):not([type="submit"]):not(.gm-primary):not(.gm-secondary) {
+  background-color: rgba(45, 62, 80, 0.9) !important;
+  color: #CBD5E1 !important;
+  border-color: rgba(247, 148, 29, 0.3) !important;
+}
+body.dark-mode button:not(#themeToggle):not([type="submit"]):not(.gm-primary):not(.gm-secondary):hover {
+  background-color: rgba(45, 62, 80, 1) !important;
+  border-color: #F7941D !important;
+}
+
+/* Theme toggle button */
+body.dark-mode #themeToggle {
+  background-color: rgba(247, 148, 29, 0.15) !important;
+  color: #F7941D !important;
+  border-color: rgba(247, 148, 29, 0.3) !important;
+}
+
+/* Navbar in dark mode */
+body.dark-mode .gm-nav {
+  background: #1C2B3A !important;
+  border-bottom-color: rgba(247, 148, 29, 0.2) !important;
+}
+body.dark-mode .gm-brand-text .page-name { color: #F7941D !important; }
+body.dark-mode .gm-brand-text .page-sub  { color: #64748B !important; }
+
+/* Footer in dark mode */
+body.dark-mode .gm-footer {
+  background: #1C2B3A !important;
+  border-top-color: rgba(247, 148, 29, 0.15) !important;
+  color: #64748B !important;
+}
+
+/* Transcript / speech text box */
+body.dark-mode .transcript-box,
+body.dark-mode [class*="transcript"] {
+  background: rgba(28, 43, 58, 0.9) !important;
+  border-color: rgba(247, 148, 29, 0.25) !important;
+  color: #E2E8F0 !important;
+}
+
+/* Score/result cards */
+body.dark-mode [class*="score"],
+body.dark-mode [class*="result"],
+body.dark-mode [class*="report"] {
+  background: rgba(28, 43, 58, 0.9) !important;
+  border-color: rgba(247, 148, 29, 0.2) !important;
+}
+
+/* Progress bars */
+body.dark-mode [class*="progress"] {
+  background: rgba(45, 62, 80, 0.8) !important;
+}
+
+/* Scrollbar (Webkit) */
+body.dark-mode ::-webkit-scrollbar       { width: 6px; height: 6px; }
+body.dark-mode ::-webkit-scrollbar-track { background: #1C2B3A; }
+body.dark-mode ::-webkit-scrollbar-thumb { background: #F7941D; border-radius: 3px; }
+body.dark-mode ::-webkit-scrollbar-thumb:hover { background: #E07B0A; }

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Settings — Gradient M</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+
+:root{
+  --orange:#F7941D;--orange-d:#E07B0A;
+  --navy:#2D3E50;--navy-d:#1C2B3A;
+  --bg:#F4F6F9;--surface:#fff;
+  --border:#E8ECF0;--text:#1a2738;
+  --muted:#64748B;--light:#94A3B8;
+  --r:14px;--r-lg:20px;
+  --sh:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.05);
+  --sh-md:0 4px 20px rgba(0,0,0,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* ── NAVBAR ── */
+.gm-nav{background:#fff;border-bottom:2px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.gm-nav-inner{max-width:1400px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gm-brand{display:flex;align-items:center;gap:0;flex-shrink:0}
+.gm-brand img{height:50px;width:auto;object-fit:contain}
+.gm-brand-div{width:2px;height:32px;background:var(--border);margin:0 14px}
+.gm-brand-text .page-name{font-size:15px;font-weight:700;color:var(--navy);line-height:1}
+.gm-brand-text .page-sub{font-size:11px;color:var(--light);margin-top:3px}
+.gm-nav-links{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.gm-nl{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;transition:all .15s;white-space:nowrap}
+.gm-nl:hover{background:var(--bg);color:var(--navy)}
+.gm-nl.active{background:#FFF3E0;color:var(--orange);font-weight:600}
+.gm-btn-n{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;transition:all .15s;white-space:nowrap;border:none;cursor:pointer}
+.gm-btn-orange{background:var(--orange);color:#fff;box-shadow:0 3px 10px rgba(247,148,29,.28)}.gm-btn-orange:hover{background:var(--orange-d)}
+.gm-btn-logout{background:#FFF1F0;color:#DC2626;border:1.5px solid #FFCDD2}.gm-btn-logout:hover{background:#FEE2E2}
+
+/* ── PAGE WRAPPERS ── */
+.gm-page{max-width:1400px;margin:0 auto;padding:28px 24px 56px}
+.gm-page-sm{max-width:900px;margin:0 auto;padding:28px 24px 56px}
+
+/* ── CARDS ── */
+.gm-card{background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh);border:1px solid var(--border)}
+.gm-card-pad{padding:24px}
+
+/* ── SECTION HEADER ── */
+.gm-sh{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.gm-sh-icon{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;color:#fff}
+.gm-sh-icon.orange{background:linear-gradient(135deg,var(--orange),var(--orange-d));box-shadow:0 4px 12px rgba(247,148,29,.28)}
+.gm-sh-icon.navy{background:linear-gradient(135deg,var(--navy),var(--navy-d));box-shadow:0 4px 12px rgba(45,62,80,.22)}
+.gm-sh-title{font-size:17px;font-weight:700;color:var(--navy)}
+.gm-sh-sub{font-size:13px;color:var(--light);margin-top:2px}
+
+/* ── STATS ── */
+.gm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.gm-stat{background:#fff;border-radius:var(--r);box-shadow:var(--sh);border:1px solid var(--border);padding:20px 22px;display:flex;align-items:center;gap:16px}
+.gm-stat-ico{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px}
+.gm-stat-num{font-size:30px;font-weight:800;color:var(--navy);line-height:1}
+.gm-stat-lbl{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+
+/* ── BADGES ── */
+.gm-badge{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600}
+.bh{background:#DCFCE7;color:#15803D}.bc{background:#FEF9C3;color:#92400E}.br{background:#FEE2E2;color:#B91C1C}
+.ba{background:#DCFCE7;color:#15803D}.bp{background:#FEF3C7;color:#92400E}.bd{background:#FEE2E2;color:#B91C1C}
+.bb{background:#DBEAFE;color:#1D40AF}.bo{background:#FFF3E0;color:#E07B0A}
+
+/* ── BUTTONS ── */
+.gm-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:10px;font-size:13px;font-weight:600;border:none;cursor:pointer;transition:all .15s;text-decoration:none}
+.gm-btn-lg{padding:12px 22px;font-size:14px}
+.gm-primary{background:var(--orange);color:#fff;box-shadow:0 3px 10px rgba(247,148,29,.28)}.gm-primary:hover{background:var(--orange-d);transform:translateY(-1px)}
+.gm-secondary{background:var(--navy);color:#fff;box-shadow:0 3px 10px rgba(45,62,80,.20)}.gm-secondary:hover{background:var(--navy-d);transform:translateY(-1px)}
+.gm-danger{background:#FEE2E2;color:#DC2626;border:1px solid #FECACA}.gm-danger:hover{background:#FECACA}
+.gm-success{background:#DCFCE7;color:#15803D;border:1px solid #BBF7D0}.gm-success:hover{background:#BBF7D0}
+.gm-ghost{background:transparent;color:var(--muted);border:1.5px solid var(--border)}.gm-ghost:hover{background:var(--bg);color:var(--navy)}
+
+/* ── INPUTS ── */
+.gm-input{width:100%;padding:11px 14px;border:2px solid var(--border);border-radius:12px;font-size:14px;color:var(--text);background:#FAFBFC;outline:none;transition:all .2s}
+.gm-input:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 4px rgba(247,148,29,.10)}
+.gm-input::placeholder{color:#C4C9D4}
+.gm-select{width:100%;padding:11px 14px;border:2px solid var(--border);border-radius:12px;font-size:14px;color:var(--text);background:#FAFBFC;outline:none;transition:all .2s;cursor:pointer}
+.gm-select:focus{border-color:var(--orange);background:#fff}
+.gm-textarea{width:100%;padding:11px 14px;border:2px solid var(--border);border-radius:12px;font-size:14px;color:var(--text);background:#FAFBFC;outline:none;transition:all .2s;resize:vertical;min-height:90px}
+.gm-textarea:focus{border-color:var(--orange);background:#fff}
+.gm-label{display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:7px}
+.gm-field{margin-bottom:18px}
+
+/* ── TABLE ── */
+.gm-table-wrap{overflow-x:auto}
+.gm-table{width:100%;border-collapse:collapse}
+.gm-table thead th{padding:12px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);background:#F8FAFC;border-bottom:2px solid var(--border)}
+.gm-table tbody tr{border-bottom:1px solid #F4F6F9;transition:background .15s}
+.gm-table tbody tr:hover{background:#FFFBF5}
+.gm-table tbody td{padding:13px 16px;font-size:14px;color:#334155;vertical-align:middle}
+
+/* ── ALERTS ── */
+.gm-alert{display:none;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:500}
+.gm-ok{background:#F0FFF4;border:1.5px solid #C6F6D5;color:#15803D}
+.gm-warn{background:#FFFBEB;border:1.5px solid #FDE68A;color:#92400E}
+.gm-err{background:#FFF5F5;border:1.5px solid #FED7D7;color:#C53030}
+
+/* ── MODAL ── */
+.gm-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(3px);z-index:999;align-items:center;justify-content:center;padding:16px}
+.gm-modal-overlay.open{display:flex}
+.gm-modal{background:#fff;border-radius:22px;box-shadow:0 25px 60px rgba(0,0,0,.2);width:100%;max-width:680px;max-height:90vh;overflow-y:auto}
+.gm-modal-hd{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.gm-modal-title{font-size:18px;font-weight:700;color:var(--navy)}
+.gm-modal-close{width:32px;height:32px;border-radius:8px;border:none;background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;transition:all .15s}
+.gm-modal-close:hover{background:var(--border);color:var(--navy)}
+.gm-modal-body{padding:24px}
+
+/* ── TOAST ── */
+.gm-toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;z-index:9999;opacity:0;pointer-events:none;transition:all .3s;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.gm-toast.show{opacity:1}
+.gm-toast.ok{background:#DCFCE7;color:#15803D}
+.gm-toast.er{background:#FEE2E2;color:#B91C1C}
+.gm-toast.wa{background:#FEF9C3;color:#92400E}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){.gm-stats{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.gm-stats{grid-template-columns:1fr}.gm-nav-links{gap:2px}.gm-nl{padding:7px 9px;font-size:12px}}
+
+
+  </style>
+</head>
+<body>
+<nav class="gm-nav">
+  <div class="gm-nav-inner">
+    <div class="gm-brand">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Gradient M">
+      <div class="gm-brand-div"></div>
+      <div class="gm-brand-text">
+        <div class="page-name">Admin Panel</div>
+        <div class="page-sub">System configuration</div>
+      </div>
+    </div>
+    <div class="gm-nav-links"><a href="/admin" class="gm-nl active"><i class="fas fa-cog"></i>Settings</a>
+<a href="/admin/dashboard" class="gm-nl"><i class="fas fa-chart-line"></i>Dashboard</a>
+<a href="/admin/jd" class="gm-nl"><i class="fas fa-briefcase"></i>Job Descs</a>
+<a href="/admin/hr-access" class="gm-nl"><i class="fas fa-users-cog"></i>HR Access</a>
+<a href="/admin/scoring-config" class="gm-nl"><i class="fas fa-sliders-h"></i>Scoring</a>
+<a href="/interview" class="gm-btn-n gm-btn-orange"><i class="fas fa-microphone"></i>Interview</a>
+<a href="/logout" class="gm-btn-n gm-btn-logout"><i class="fas fa-sign-out-alt"></i>Logout</a></div>
+  </div>
+</nav>
+<div id="gmToast" class="gm-toast"></div>
+
+<div class="gm-page-sm">
+
+  <!-- Banner linking to full scoring config -->
+  <div style="background:linear-gradient(135deg,#2D3E50,#1C2B3A);border-radius:20px;padding:22px 28px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 4px 20px rgba(45,62,80,.25)">
+    <div>
+      <div style="font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#F7941D;margin-bottom:6px">Advanced Configuration</div>
+      <div style="font-size:18px;font-weight:800;color:#fff;margin-bottom:4px">Full Scoring Configuration</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.55)">Interactive sliders, visual threshold bands, weight editor — all persisted to Azure Storage.</div>
+    </div>
+    <a href="/admin/scoring-config" style="flex-shrink:0;display:inline-flex;align-items:center;gap:8px;background:#F7941D;color:#fff;padding:12px 22px;border-radius:12px;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 4px 14px rgba(247,148,29,.35);transition:all .2s" onmouseover="this.style.background='#E07B0A'" onmouseout="this.style.background='#F7941D'">
+      <i class="fas fa-sliders-h"></i> Open Scoring Config
+    </a>
+  </div>
+
+  <!-- Hiring Thresholds -->
+  <div class="gm-card gm-card-pad" style="margin-bottom:20px">
+    <div class="gm-sh">
+      <div class="gm-sh-icon orange"><i class="fas fa-cog"></i></div>
+      <div><div class="gm-sh-title">Hiring Thresholds</div><div class="gm-sh-sub">Define score cutoffs for candidate classification (0–100 scale)</div></div>
+    </div>
+
+    <div style="background:#F4F6F9;border-radius:14px;padding:16px;margin-bottom:20px">
+      <div style="font-size:12px;font-weight:700;color:#64748B;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">Current Values</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+        <div style="background:#fff;border:2px solid #BBF7D0;border-radius:12px;padding:14px;text-align:center">
+          <div style="font-size:11px;font-weight:700;color:#15803D;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">HIRE ≥</div>
+          <div id="currentHire" style="font-size:28px;font-weight:900;color:#15803D">80</div>
+        </div>
+        <div style="background:#fff;border:2px solid #FDE68A;border-radius:12px;padding:14px;text-align:center">
+          <div style="font-size:11px;font-weight:700;color:#92400E;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">CONSIDER ≥</div>
+          <div id="currentConsider" style="font-size:28px;font-weight:900;color:#92400E">60</div>
+        </div>
+        <div style="background:#fff;border:2px solid #FECACA;border-radius:12px;padding:14px;text-align:center">
+          <div style="font-size:11px;font-weight:700;color:#B91C1C;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">REJECT &lt;</div>
+          <div style="font-size:28px;font-weight:900;color:#B91C1C">60</div>
+        </div>
+      </div>
+    </div>
+
+    <form id="thresholdForm" onsubmit="saveThresholds(event)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+        <div>
+          <label class="gm-label"><i class="fas fa-check-circle" style="color:#15803D;margin-right:6px"></i>HIRE Threshold</label>
+          <input type="number" id="hireThreshold" class="gm-input" min="1" max="100" step="1" placeholder="80">
+          <div style="font-size:11px;color:#94A3B8;margin-top:5px">Candidates scoring ≥ this value → HIRE</div>
+        </div>
+        <div>
+          <label class="gm-label"><i class="fas fa-clock" style="color:#F7941D;margin-right:6px"></i>CONSIDER Threshold</label>
+          <input type="number" id="considerThreshold" class="gm-input" min="0" max="99" step="1" placeholder="60">
+          <div style="font-size:11px;color:#94A3B8;margin-top:5px">Candidates scoring ≥ this value → CONSIDER</div>
+        </div>
+      </div>
+      <div id="threshMsg" class="gm-alert" style="margin-bottom:14px"></div>
+      <button type="submit" class="gm-btn gm-primary gm-btn-lg" style="width:100%;justify-content:center"><i class="fas fa-save"></i>Update Thresholds</button>
+    </form>
+  </div>
+
+  <!-- Scoring Framework -->
+  <div class="gm-card gm-card-pad">
+    <div class="gm-sh">
+      <div class="gm-sh-icon navy"><i class="fas fa-sliders"></i></div>
+      <div><div class="gm-sh-title">Scoring Framework</div><div class="gm-sh-sub">Parameter weights must sum to exactly 100%</div></div>
+    </div>
+
+    <div id="frameworkDisplay" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px"></div>
+
+    <form id="frameworkForm" onsubmit="saveFramework(event)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+        <div>
+          <label class="gm-label">Technical Accuracy (%)</label>
+          <input type="number" id="weight_technical_accuracy" class="gm-input" min="0" max="100" step="1" oninput="updateWeightBar()">
+        </div>
+        <div>
+          <label class="gm-label">Communication (%)</label>
+          <input type="number" id="weight_communication" class="gm-input" min="0" max="100" step="1" oninput="updateWeightBar()">
+        </div>
+        <div>
+          <label class="gm-label">JD Relevance (%)</label>
+          <input type="number" id="weight_jd_relevance" class="gm-input" min="0" max="100" step="1" oninput="updateWeightBar()">
+        </div>
+        <div>
+          <label class="gm-label">Problem Solving (%)</label>
+          <input type="number" id="weight_problem_solving" class="gm-input" min="0" max="100" step="1" oninput="updateWeightBar()">
+        </div>
+        <div class="gm-field" style="grid-column:1/-1">
+          <label class="gm-label">Confidence (%)</label>
+          <input type="number" id="weight_confidence" class="gm-input" min="0" max="100" step="1" oninput="updateWeightBar()">
+        </div>
+      </div>
+
+      <div style="background:#F4F6F9;border-radius:12px;padding:16px;margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <span style="font-size:14px;font-weight:600;color:#374151">Total Weight</span>
+          <span id="totalWeight" style="font-size:20px;font-weight:800;color:#2D3E50">0%</span>
+        </div>
+        <div style="background:#E8ECF0;border-radius:999px;height:10px;overflow:hidden">
+          <div id="weightBar" style="height:100%;border-radius:999px;background:linear-gradient(90deg,#F7941D,#2D3E50);transition:all .3s;width:0%"></div>
+        </div>
+        <div style="font-size:12px;color:#94A3B8;margin-top:6px">Must equal exactly 100%</div>
+      </div>
+
+      <div id="fwMsg" class="gm-alert" style="margin-bottom:14px"></div>
+      <button type="submit" class="gm-btn gm-secondary gm-btn-lg" style="width:100%;justify-content:center"><i class="fas fa-save"></i>Update Scoring Framework</button>
+    </form>
+  </div>
+
+</div>
+
+<script>
+async function loadThresholds() {
+  try {
+    const r = await fetch('/api/hiring-thresholds');
+    const d = await r.json();
+    document.getElementById('currentHire').textContent    = d.HIRE;
+    document.getElementById('currentConsider').textContent = d.CONSIDER;
+    document.getElementById('hireThreshold').value         = d.HIRE;
+    document.getElementById('considerThreshold').value     = d.CONSIDER;
+  } catch(e) { showAlert('threshMsg','Failed to load thresholds','err'); }
+}
+
+async function saveThresholds(e) {
+  e.preventDefault();
+  const hire = parseFloat(document.getElementById('hireThreshold').value);
+  const consider = parseFloat(document.getElementById('considerThreshold').value);
+  if (isNaN(hire)||isNaN(consider)) { showAlert('threshMsg','Please enter valid numbers','err'); return; }
+  if (hire <= consider) { showAlert('threshMsg','HIRE threshold must be greater than CONSIDER threshold','err'); return; }
+  try {
+    const r = await fetch('/api/hiring-thresholds',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({HIRE:hire,CONSIDER:consider})});
+    const d = await r.json();
+    if (d.success) {
+      showAlert('threshMsg', d.persisted ? 'Thresholds saved and persisted to Azure Storage.' : 'Thresholds applied (not saved to storage — check Azure credentials)', d.persisted?'ok':'warn');
+      loadThresholds();
+    } else { showAlert('threshMsg', d.error||'Failed to update', 'err'); }
+  } catch { showAlert('threshMsg','Error updating thresholds','err'); }
+}
+
+async function loadScoringFramework() {
+  try {
+    const r = await fetch('/api/scoring-framework');
+    const fw = await r.json();
+    const params = fw.parameters;
+    const labels = {technical_accuracy:'Technical Accuracy',communication:'Communication',jd_relevance:'JD Relevance',problem_solving:'Problem Solving',confidence:'Confidence'};
+    document.getElementById('frameworkDisplay').innerHTML = Object.entries(params).map(([k,v])=>`
+      <div style="background:#FFF3E0;border:2px solid rgba(247,148,29,.25);border-radius:12px;padding:14px;text-align:center">
+        <div style="font-size:11px;font-weight:700;color:#E07B0A;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">${labels[k]||k}</div>
+        <div style="font-size:24px;font-weight:900;color:#2D3E50">${(v.weight*100).toFixed(0)}%</div>
+      </div>`).join('');
+    Object.entries(params).forEach(([k,v])=>{ const el=document.getElementById('weight_'+k); if(el) el.value=Math.round(v.weight*100); });
+    updateWeightBar();
+  } catch(e) { showAlert('fwMsg','Failed to load scoring framework','err'); }
+}
+
+function updateWeightBar() {
+  const keys=['technical_accuracy','communication','jd_relevance','problem_solving','confidence'];
+  const total=keys.reduce((s,k)=>{ const el=document.getElementById('weight_'+k); return s+(el?parseFloat(el.value)||0:0); },0);
+  document.getElementById('totalWeight').textContent=Math.round(total)+'%';
+  document.getElementById('weightBar').style.width=Math.min(total,100)+'%';
+  const ok=Math.abs(total-100)<1;
+  document.getElementById('weightBar').style.background=ok?'linear-gradient(90deg,#22C55E,#16A34A)':'linear-gradient(90deg,#F7941D,#2D3E50)';
+}
+
+async function saveFramework(e) {
+  e.preventDefault();
+  const keys=['technical_accuracy','communication','jd_relevance','problem_solving','confidence'];
+  const weights={};
+  let total=0;
+  keys.forEach(k=>{ const v=parseFloat(document.getElementById('weight_'+k).value)||0; weights[k]=v/100; total+=v; });
+  if(Math.abs(total-100)>0.5){ showAlert('fwMsg','Weights must sum to 100% (current: '+Math.round(total)+'%)','err'); return; }
+  try {
+    const r=await fetch('/api/scoring-framework',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({weights})});
+    const d=await r.json();
+    if(d.success){ showAlert('fwMsg', d.persisted?'Framework saved and persisted to Azure Storage.':'Framework applied (not saved to storage)','ok'); loadScoringFramework(); }
+    else { showAlert('fwMsg',d.error||'Failed to update','err'); }
+  } catch { showAlert('fwMsg','Error updating framework','err'); }
+}
+
+loadThresholds();
+loadScoringFramework();
+</script>
+<script>
+
+function showToast(msg, type='ok'){
+  const t=document.getElementById('gmToast');
+  if(!t)return;
+  t.textContent=msg;
+  t.className='gm-toast show '+type;
+  clearTimeout(t._t);
+  t._t=setTimeout(()=>t.className='gm-toast '+type,3500);
+}
+function showAlert(id, msg, type='ok'){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.className='gm-alert gm-'+type;
+  el.innerHTML='<i class="fas fa-'+(type==='ok'?'check-circle':type==='warn'?'exclamation-triangle':'exclamation-circle')+'"></i><span>'+msg+'</span>';
+  el.style.display='flex';
+  clearTimeout(el._t);
+  el._t=setTimeout(()=>el.style.display='none',6000);
+}
+
+</script>
+</body>
+</html>

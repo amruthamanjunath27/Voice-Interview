@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JD Management — Gradient M</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+
+:root{
+  --orange:#F7941D;--orange-d:#E07B0A;
+  --navy:#2D3E50;--navy-d:#1C2B3A;
+  --bg:#F4F6F9;--surface:#fff;
+  --border:#E8ECF0;--text:#1a2738;
+  --muted:#64748B;--light:#94A3B8;
+  --r:14px;--r-lg:20px;
+  --sh:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.05);
+  --sh-md:0 4px 20px rgba(0,0,0,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* ── NAVBAR ── */
+.gm-nav{background:#fff;border-bottom:2px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.gm-nav-inner{max-width:1400px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gm-brand{display:flex;align-items:center;gap:0;flex-shrink:0}
+.gm-brand img{height:50px;width:auto;object-fit:contain}
+.gm-brand-div{width:2px;height:32px;background:var(--border);margin:0 14px}
+.gm-brand-text .page-name{font-size:15px;font-weight:700;color:var(--navy);line-height:1}
+.gm-brand-text .page-sub{font-size:11px;color:var(--light);margin-top:3px}
+.gm-nav-links{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.gm-nl{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;transition:all .15s;white-space:nowrap}
+.gm-nl:hover{background:var(--bg);color:var(--navy)}
+.gm-nl.active{background:#FFF3E0;color:var(--orange);font-weight:600}
+.gm-btn-n{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;transition:all .15s;white-space:nowrap;border:none;cursor:pointer}
+.gm-btn-orange{background:var(--orange);color:#fff;box-shadow:0 3px 10px rgba(247,148,29,.28)}.gm-btn-orange:hover{background:var(--orange-d)}
+.gm-btn-logout{background:#FFF1F0;color:#DC2626;border:1.5px solid #FFCDD2}.gm-btn-logout:hover{background:#FEE2E2}
+
+/* ── PAGE WRAPPERS ── */
+.gm-page{max-width:1400px;margin:0 auto;padding:28px 24px 56px}
+.gm-page-sm{max-width:900px;margin:0 auto;padding:28px 24px 56px}
+
+/* ── CARDS ── */
+.gm-card{background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh);border:1px solid var(--border)}
+.gm-card-pad{padding:24px}
+
+/* ── SECTION HEADER ── */
+.gm-sh{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.gm-sh-icon{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;color:#fff}
+.gm-sh-icon.orange{background:linear-gradient(135deg,var(--orange),var(--orange-d));box-shadow:0 4px 12px rgba(247,148,29,.28)}
+.gm-sh-icon.navy{background:linear-gradient(135deg,var(--navy),var(--navy-d));box-shadow:0 4px 12px rgba(45,62,80,.22)}
+.gm-sh-title{font-size:17px;font-weight:700;color:var(--navy)}
+.gm-sh-sub{font-size:13px;color:var(--light);margin-top:2px}
+
+/* ── STATS ── */
+.gm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.gm-stat{background:#fff;border-radius:var(--r);box-shadow:var(--sh);border:1px solid var(--border);padding:20px 22px;display:flex;align-items:center;gap:16px}
+.gm-stat-ico{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px}
+.gm-stat-num{font-size:30px;font-weight:800;color:var(--navy);line-height:1}
+.gm-stat-lbl{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+
+/* ── BADGES ── */
+.gm-badge{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600}
+.bh{background:#DCFCE7;color:#15803D}.bc{background:#FEF9C3;color:#92400E}.br{background:#FEE2E2;color:#B91C1C}
+.ba{background:#DCFCE7;color:#15803D}.bp{background:#FEF3C7;color:#92400E}.bd{background:#FEE2E2;color:#B91C1C}
+.bb{background:#DBEAFE;color:#1D40AF}.bo{background:#FFF3E0;color:#E07B0A}
+
+/* ── BUTTONS ── */
+.gm-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:10px;font-size:13px;font-weight:600;border:none;cursor:pointer;transition:all .15s;text-decoration:none}
+.gm-btn-lg{padding:12px 22px;font-size:14px}
+.gm-primary{background:var(--orange);color:#fff;box-shadow:0 3px 10px rgba(247,148,29,.28)}.gm-primary:hover{background:var(--orange-d);transform:translateY(-1px)}
+.gm-secondary{background:var(--navy);color:#fff;box-shadow:0 3px 10px rgba(45,62,80,.20)}.gm-secondary:hover{background:var(--navy-d);transform:translateY(-1px)}
+.gm-danger{background:#FEE2E2;color:#DC2626;border:1px solid #FECACA}.gm-danger:hover{background:#FECACA}
+.gm-success{background:#DCFCE7;color:#15803D;border:1px solid #BBF7D0}.gm-success:hover{background:#BBF7D0}
+.gm-ghost{background:transparent;color:var(--muted);border:1.5px solid var(--border)}.gm-ghost:hover{background:var(--bg);color:var(--navy)}
+
+/* ── INPUTS ── */
+.gm-input{width:100%;padding:11px 14px;border:2px solid var(--border);border-radius:12px;font-size:14px;color:var(--text);background:#FAFBFC;outline:none;transition:all .2s}
+.gm-input:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 4px rgba(247,148,29,.10)}
+.gm-input::placeholder{color:#C4C9D4}
+.gm-select{width:100%;padding:11px 14px;border:2px solid var(--border);border-radius:12px;font-size:14px;color:var(--text);background:#FAFBFC;outline:none;transition:all .2s;cursor:pointer}
+.gm-select:focus{border-color:var(--orange);background:#fff}
+.gm-textarea{width:100%;padding:11px 14px;border:2px solid var(--border);border-radius:12px;font-size:14px;color:var(--text);background:#FAFBFC;outline:none;transition:all .2s;resize:vertical;min-height:90px}
+.gm-textarea:focus{border-color:var(--orange);background:#fff}
+.gm-label{display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:7px}
+.gm-field{margin-bottom:18px}
+
+/* ── TABLE ── */
+.gm-table-wrap{overflow-x:auto}
+.gm-table{width:100%;border-collapse:collapse}
+.gm-table thead th{padding:12px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);background:#F8FAFC;border-bottom:2px solid var(--border)}
+.gm-table tbody tr{border-bottom:1px solid #F4F6F9;transition:background .15s}
+.gm-table tbody tr:hover{background:#FFFBF5}
+.gm-table tbody td{padding:13px 16px;font-size:14px;color:#334155;vertical-align:middle}
+
+/* ── ALERTS ── */
+.gm-alert{display:none;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:500}
+.gm-ok{background:#F0FFF4;border:1.5px solid #C6F6D5;color:#15803D}
+.gm-warn{background:#FFFBEB;border:1.5px solid #FDE68A;color:#92400E}
+.gm-err{background:#FFF5F5;border:1.5px solid #FED7D7;color:#C53030}
+
+/* ── MODAL ── */
+.gm-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(3px);z-index:999;align-items:center;justify-content:center;padding:16px}
+.gm-modal-overlay.open{display:flex}
+.gm-modal{background:#fff;border-radius:22px;box-shadow:0 25px 60px rgba(0,0,0,.2);width:100%;max-width:680px;max-height:90vh;overflow-y:auto}
+.gm-modal-hd{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.gm-modal-title{font-size:18px;font-weight:700;color:var(--navy)}
+.gm-modal-close{width:32px;height:32px;border-radius:8px;border:none;background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;transition:all .15s}
+.gm-modal-close:hover{background:var(--border);color:var(--navy)}
+.gm-modal-body{padding:24px}
+
+/* ── TOAST ── */
+.gm-toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;z-index:9999;opacity:0;pointer-events:none;transition:all .3s;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.gm-toast.show{opacity:1}
+.gm-toast.ok{background:#DCFCE7;color:#15803D}
+.gm-toast.er{background:#FEE2E2;color:#B91C1C}
+.gm-toast.wa{background:#FEF9C3;color:#92400E}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){.gm-stats{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.gm-stats{grid-template-columns:1fr}.gm-nav-links{gap:2px}.gm-nl{padding:7px 9px;font-size:12px}}
+
+
+  </style>
+</head>
+<body>
+<nav class="gm-nav">
+  <div class="gm-nav-inner">
+    <div class="gm-brand">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Gradient M">
+      <div class="gm-brand-div"></div>
+      <div class="gm-brand-text">
+        <div class="page-name">JD Management</div>
+        <div class="page-sub">Manage job descriptions</div>
+      </div>
+    </div>
+    <div class="gm-nav-links"><a href="/admin" class="gm-nl"><i class="fas fa-cog"></i>Settings</a>
+<a href="/admin/dashboard" class="gm-nl"><i class="fas fa-chart-line"></i>Dashboard</a>
+<a href="/admin/jd" class="gm-nl active"><i class="fas fa-briefcase"></i>Job Descs</a>
+<a href="/admin/hr-access" class="gm-nl"><i class="fas fa-users-cog"></i>HR Access</a>
+<a href="/admin/scoring-config" class="gm-nl"><i class="fas fa-sliders-h"></i>Scoring</a>
+<a href="/interview" class="gm-btn-n gm-btn-orange"><i class="fas fa-microphone"></i>Interview</a>
+<a href="/logout" class="gm-btn-n gm-btn-logout"><i class="fas fa-sign-out-alt"></i>Logout</a></div>
+  </div>
+</nav>
+<div id="gmToast" class="gm-toast"></div>
+
+<div class="gm-page">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+    <div>
+      <h2 style="font-size:22px;font-weight:800;color:#1a2738">Job Descriptions</h2>
+      <p style="font-size:14px;color:#94A3B8;margin-top:4px">Create and manage job descriptions for voice interviews</p>
+    </div>
+    <button onclick="openModal()" class="gm-btn gm-primary gm-btn-lg"><i class="fas fa-plus"></i>Add New JD</button>
+  </div>
+  <div id="jdList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px"></div>
+</div>
+
+<!-- JD Modal -->
+<div id="jdModal" class="gm-modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="gm-modal" style="max-width:640px">
+    <div class="gm-modal-hd">
+      <span class="gm-modal-title" id="modalTitle">Add Job Description</span>
+      <button class="gm-modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="gm-modal-body">
+      <form id="jdForm" onsubmit="saveJD(event)">
+        <input type="hidden" id="jdId">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="gm-field" style="grid-column:1/-1"><label class="gm-label">Job Title *</label><input type="text" id="title" class="gm-input" required placeholder="e.g. Senior Software Engineer"></div>
+          <div class="gm-field"><label class="gm-label">Department *</label><input type="text" id="department" class="gm-input" required placeholder="Engineering"></div>
+          <div class="gm-field"><label class="gm-label">Experience Level *</label>
+            <select id="experience_level" class="gm-select" required>
+              <option value="Entry">Entry Level</option><option value="Mid">Mid Level</option><option value="Senior">Senior Level</option><option value="Lead">Lead / Principal</option>
+            </select>
+          </div>
+          <div class="gm-field" style="grid-column:1/-1"><label class="gm-label">Job Description *</label><textarea id="description" class="gm-textarea" required rows="4" placeholder="Describe the role and responsibilities..."></textarea></div>
+          <div class="gm-field" style="grid-column:1/-1"><label class="gm-label">Requirements (one per line) *</label><textarea id="requirements" class="gm-textarea" required rows="5" placeholder="Python expertise&#10;5+ years experience&#10;AWS knowledge"></textarea></div>
+        </div>
+        <div id="jdMsg" class="gm-alert" style="margin-bottom:14px"></div>
+        <div style="display:flex;gap:12px">
+          <button type="submit" class="gm-btn gm-primary gm-btn-lg" style="flex:1;justify-content:center"><i class="fas fa-save"></i>Save JD</button>
+          <button type="button" onclick="closeModal()" class="gm-btn gm-ghost gm-btn-lg" style="padding:12px 24px">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+let editingId=null;
+async function loadJDs(){
+  const list=document.getElementById('jdList');
+  list.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:60px;color:#94A3B8"><i class="fas fa-spinner fa-spin" style="font-size:28px;margin-bottom:12px;display:block"></i>Loading job descriptions...</div>';
+  try{
+    const r=await fetch('/api/admin/jd');
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    if(!d.jds||!d.jds.length){list.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:60px;color:#94A3B8"><i class="fas fa-inbox" style="font-size:36px;margin-bottom:14px;display:block"></i><div style="font-size:16px;font-weight:600;margin-bottom:6px">No job descriptions yet</div><div style="font-size:13px">Click "Add New JD" to create your first one</div></div>';return;}
+    list.innerHTML=d.jds.map(j=>`
+      <div style="background:#fff;border-radius:18px;border:1px solid #E8ECF0;box-shadow:0 1px 3px rgba(0,0,0,.06);padding:22px;transition:all .2s;cursor:default" onmouseover="this.style.boxShadow='0 6px 24px rgba(0,0,0,.10)';this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='0 1px 3px rgba(0,0,0,.06)';this.style.transform='none'">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+          <div style="flex:1;min-width:0">
+            <div style="font-size:16px;font-weight:800;color:#1a2738;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${j.title}</div>
+            <div style="font-size:13px;color:#94A3B8"><i class="fas fa-building" style="margin-right:5px"></i>${j.department}</div>
+          </div>
+          <span class="gm-badge bo" style="margin-left:12px;flex-shrink:0">${j.experience_level}</span>
+        </div>
+        <p style="font-size:13px;color:#64748B;line-height:1.6;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${j.description}</p>
+        <div style="font-size:11px;color:#C4C9D4;margin-bottom:14px"><i class="fas fa-clock" style="margin-right:4px"></i>${new Date(j.created_at).toLocaleDateString()}</div>
+        <div style="display:flex;gap:8px">
+          <button onclick="editJD('${j.id}')" class="gm-btn gm-ghost" style="flex:1;justify-content:center"><i class="fas fa-edit"></i>Edit</button>
+          <button onclick="deleteJD('${j.id}')" class="gm-btn gm-danger" style="flex:1;justify-content:center"><i class="fas fa-trash"></i>Delete</button>
+        </div>
+      </div>`).join('');
+  }catch(e){list.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:60px;color:#B91C1C"><i class="fas fa-exclamation-circle" style="font-size:28px;margin-bottom:12px;display:block"></i>Failed to load: '+e.message+'</div>';}
+}
+function openModal(){editingId=null;document.getElementById('modalTitle').textContent='Add Job Description';document.getElementById('jdForm').reset();document.getElementById('jdId').value='';document.getElementById('jdModal').classList.add('open');}
+function closeModal(){document.getElementById('jdModal').classList.remove('open');}
+async function editJD(id){
+  try{
+    const r=await fetch('/api/admin/jd/'+id);
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const d=await r.json(); const j=d.jd;
+    editingId=id;
+    document.getElementById('modalTitle').textContent='Edit Job Description';
+    document.getElementById('jdId').value=id;
+    document.getElementById('title').value=j.title||'';
+    document.getElementById('department').value=j.department||'';
+    document.getElementById('experience_level').value=j.experience_level||'Mid';
+    document.getElementById('description').value=j.description||'';
+    document.getElementById('requirements').value=j.requirements||'';
+    document.getElementById('jdModal').classList.add('open');
+  }catch(e){showToast('Error loading JD: '+e.message,'er');}
+}
+async function deleteJD(id){
+  if(!confirm('Delete this job description? This cannot be undone.'))return;
+  try{
+    const r=await fetch('/api/admin/jd/'+id,{method:'DELETE'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    if(d.success){showToast('JD deleted successfully','ok');loadJDs();}
+    else showToast(d.error||'Failed to delete','er');
+  }catch(e){showToast('Error: '+e.message,'er');}
+}
+async function saveJD(e){
+  e.preventDefault();
+  const data={title:document.getElementById('title').value,department:document.getElementById('department').value,experience_level:document.getElementById('experience_level').value,description:document.getElementById('description').value,requirements:document.getElementById('requirements').value};
+  try{
+    const url=editingId?'/api/admin/jd/'+editingId:'/api/admin/jd';
+    const method=editingId?'PUT':'POST';
+    const r=await fetch(url,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    if(d.success){closeModal();loadJDs();showToast(editingId?'JD updated successfully':'JD created successfully','ok');}
+    else showAlert('jdMsg',d.error||'Error saving JD','err');
+  }catch(e){showAlert('jdMsg','Error: '+e.message,'err');}
+}
+loadJDs();
+</script>
+<script>
+function showToast(msg, type='ok'){
+  const t=document.getElementById('gmToast');
+  if(!t)return;
+  t.textContent=msg;
+  t.className='gm-toast show '+type;
+  clearTimeout(t._t);
+  t._t=setTimeout(()=>t.className='gm-toast '+type,3500);
+}
+function showAlert(id, msg, type='ok'){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.className='gm-alert gm-'+type;
+  el.innerHTML='<i class="fas fa-'+(type==='ok'?'check-circle':type==='warn'?'exclamation-triangle':'exclamation-circle')+'"></i><span>'+msg+'</span>';
+  el.style.display='flex';
+  clearTimeout(el._t);
+  el._t=setTimeout(()=>el.style.display='none',6000);
+}
+</script>
+</body></html>

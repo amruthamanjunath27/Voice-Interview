@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Gradient M</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:system-ui,-apple-system,'Segoe UI',sans-serif;
+      min-height:100vh;
+      background:#F4F6F9;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* ── White top bar with logo ── */
+    .topbar{
+      background:#fff;
+      border-bottom:2px solid #E8ECF0;
+      padding:0 40px;
+      height:68px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow:0 2px 12px rgba(0,0,0,.06);
+      flex-shrink:0;
+    }
+    .topbar img{height:50px;width:auto;object-fit:contain}
+    .topbar-right{font-size:13px;color:#94A3B8}
+    .topbar-right a{color:#F7941D;font-weight:600;text-decoration:none}
+    .topbar-right a:hover{text-decoration:underline}
+
+    /* ── Centered login card ── */
+    .page{
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px 16px;
+    }
+
+    .card{
+      background:#fff;
+      border-radius:24px;
+      box-shadow:0 4px 24px rgba(0,0,0,.08), 0 1px 4px rgba(0,0,0,.04);
+      border:1px solid #E8ECF0;
+      padding:40px 44px;
+      width:100%;
+      max-width:440px;
+      position:relative;
+      overflow:hidden;
+    }
+    /* subtle orange arc decoration */
+    .card::before{
+      content:'';
+      position:absolute;
+      width:280px;height:280px;
+      border-radius:50%;
+      border:44px solid rgba(247,148,29,.06);
+      top:-110px;right:-110px;
+      pointer-events:none;
+    }
+
+    /* ── Role switcher ── */
+    .role-row{
+      display:flex;
+      background:#F4F6F9;
+      border-radius:13px;
+      padding:4px;
+      margin-bottom:28px;
+      border:2px solid #E8ECF0;
+      gap:4px;
+    }
+    .rpill{
+      flex:1;padding:10px 8px;
+      border-radius:10px;font-size:14px;font-weight:600;
+      border:none;cursor:pointer;background:transparent;color:#94A3B8;
+      display:flex;align-items:center;justify-content:center;gap:8px;
+      transition:all .2s;
+    }
+    .rpill.on{
+      background:#fff;color:#2D3E50;
+      box-shadow:0 2px 10px rgba(0,0,0,.10);
+    }
+    .rpill.on i{color:#F7941D}
+
+    /* ── Heading ── */
+    .eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#F7941D;margin-bottom:8px}
+    h1{font-size:26px;font-weight:800;color:#1a2738;margin-bottom:4px}
+    .sub{font-size:13px;color:#94A3B8;margin-bottom:28px}
+
+    /* ── Fields ── */
+    .field{margin-bottom:18px}
+    .field label{display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:7px}
+    .ibox{position:relative;display:flex;align-items:center}
+    .ico{position:absolute;left:14px;color:#C4C9D4;font-size:14px;pointer-events:none}
+    .ibox input{
+      width:100%;padding:13px 44px;
+      border:2px solid #E8ECF0;border-radius:12px;
+      font-size:14px;color:#1e293b;background:#FAFBFC;
+      outline:none;transition:all .2s;
+    }
+    .ibox input::placeholder{color:#C4C9D4}
+    .ibox input:focus{
+      border-color:#F7941D;background:#fff;
+      box-shadow:0 0 0 4px rgba(247,148,29,.10);
+    }
+    .eye{
+      position:absolute;right:13px;
+      background:none;border:none;cursor:pointer;
+      color:#C4C9D4;font-size:14px;padding:4px;transition:color .2s;
+    }
+    .eye:hover{color:#F7941D}
+
+    /* Hide browser native password reveal + autofill icons */
+    input[type="password"]::-ms-reveal,
+    input[type="password"]::-ms-clear { display:none !important; }
+    input[type="password"]::-webkit-contacts-auto-fill-button,
+    input[type="password"]::-webkit-credentials-auto-fill-button { display:none !important; visibility:hidden; }
+    input::-webkit-inner-spin-button { display:none; }
+    input[type="password"] { -webkit-text-security: disc; }
+
+    /* ── Error box ── */
+    .err{
+      display:none;align-items:center;gap:9px;
+      padding:11px 14px;
+      background:#FFF5F5;border:1.5px solid #FED7D7;
+      border-radius:11px;font-size:13px;color:#C53030;
+      margin-bottom:16px;
+    }
+    .err.show{display:flex}
+
+    /* ── Submit button ── */
+    .btn-go{
+      width:100%;padding:14px;border-radius:13px;border:none;cursor:pointer;
+      font-size:15px;font-weight:700;color:#fff;
+      background:linear-gradient(135deg,#F7941D,#E07B0A);
+      box-shadow:0 6px 20px rgba(247,148,29,.35);
+      transition:all .2s;
+      display:flex;align-items:center;justify-content:center;gap:9px;
+    }
+    .btn-go:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(247,148,29,.45)}
+    .btn-go:active{transform:translateY(0)}
+    .btn-go:disabled{opacity:.65;cursor:not-allowed;transform:none}
+
+    /* ── Links ── */
+    .links{margin-top:20px;display:flex;flex-direction:column;gap:10px;text-align:center}
+    .reg-link{display:none;font-size:13px;color:#94A3B8}
+    .reg-link a{color:#F7941D;font-weight:700;text-decoration:none}
+    .reg-link a:hover{text-decoration:underline}
+    .back-link a{
+      font-size:13px;color:#C4C9D4;text-decoration:none;
+      display:inline-flex;align-items:center;gap:6px;transition:color .2s;
+    }
+    .back-link a:hover{color:#2D3E50}
+
+    /* ── Footer ── */
+    footer{
+      background:#fff;border-top:1px solid #E8ECF0;
+      padding:14px 40px;
+      display:flex;justify-content:space-between;align-items:center;
+      font-size:12px;color:#94A3B8;flex-shrink:0;
+    }
+    footer a{color:#F7941D;text-decoration:none}
+    footer a:hover{text-decoration:underline}
+
+    @media(max-width:520px){
+      .card{padding:28px 20px}
+      .topbar{padding:0 16px}
+      footer{padding:12px 16px;flex-direction:column;gap:4px;text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+<!-- White top bar — logo perfectly visible on white -->
+<div class="topbar">
+  <img src="{{ url_for('static', filename='images/logo.png') }}"
+       alt="Gradient M IT Consulting & Services">
+  <div class="topbar-right">
+    Don't have an account? <a href="/hr/register">Register as HR</a>
+  </div>
+</div>
+
+<div class="page">
+  <div class="card">
+
+    <!-- Role switcher -->
+    <div class="role-row">
+      <button onclick="switchRole('admin')" id="pill-admin" class="rpill">
+        <i class="fas fa-user-shield"></i> Admin
+      </button>
+      <button onclick="switchRole('hr')" id="pill-hr" class="rpill">
+        <i class="fas fa-user-tie"></i> HR
+      </button>
+    </div>
+
+    <p class="eyebrow" id="eyebrow">Admin Portal</p>
+    <h1 id="h1">Welcome back</h1>
+    <p class="sub" id="sub">Sign in to access your admin dashboard</p>
+
+    <form id="loginForm" autocomplete="on" onsubmit="doLogin(event)">
+      <div class="field">
+        <label>Username</label>
+        <div class="ibox">
+          <input type="text" id="username" placeholder="Enter your username"
+                 autocomplete="username" required
+                 style="padding:13px 16px">
+        </div>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <div class="ibox">
+          <input type="password" id="password" placeholder="Enter your password"
+                 autocomplete="current-password" required
+                 style="padding:13px 44px 13px 16px">
+          <button type="button" class="eye" onclick="togglePwd(this)" aria-label="Show/hide password">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="err" id="errBox">
+        <i class="fas fa-exclamation-circle"></i>
+        <span id="errMsg">Invalid username or password</span>
+      </div>
+
+      <button type="submit" class="btn-go" id="submitBtn">
+        <i class="fas fa-sign-in-alt"></i> Sign In
+      </button>
+    </form>
+
+    <div class="links">
+      <div class="reg-link" id="regLink">
+        Don't have an account? <a href="/hr/register">Create HR Account</a>
+      </div>
+      <div class="back-link">
+        <a href="/"><i class="fas fa-chevron-left"></i> Back to Home</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 Gradient M IT Consulting &amp; Services. All Rights Reserved.</span>
+  <a href="#">Privacy Policy</a>
+</footer>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  let role = params.get('role') || 'admin';
+
+  function switchRole(r) {
+    role = r;
+    // Keep the URL in sync so bookmarks and refresh preserve the selected role
+    const url = new URL(window.location);
+    url.searchParams.set('role', r);
+    window.history.replaceState({}, '', url);
+
+    const isHR = r === 'hr';
+    document.getElementById('pill-admin').className = 'rpill' + (isHR ? '' : ' on');
+    document.getElementById('pill-hr').className    = 'rpill' + (isHR ? ' on' : '');
+    document.getElementById('eyebrow').textContent  = isHR ? 'HR Portal'    : 'Admin Portal';
+    document.getElementById('h1').textContent        = 'Welcome back';
+    document.getElementById('sub').textContent       = isHR
+      ? 'Sign in to access your HR dashboard'
+      : 'Sign in to access your admin dashboard';
+    document.getElementById('regLink').style.display = isHR ? 'block' : 'none';
+  }
+  switchRole(role);
+
+  function togglePwd(btn) {
+    const inp  = document.getElementById('password');
+    const show = inp.type === 'password';
+    inp.type   = show ? 'text' : 'password';
+    btn.querySelector('i').className = show ? 'fas fa-eye-slash' : 'fas fa-eye';
+  }
+
+  async function doLogin(e) {
+    e.preventDefault();
+    const box = document.getElementById('errBox');
+    const btn = document.getElementById('submitBtn');
+    box.classList.remove('show');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in…';
+
+    try {
+      const res  = await fetch('/api/admin/login', {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({
+          username: document.getElementById('username').value.trim(),
+          password: document.getElementById('password').value
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        window.location.href = data.redirect;
+      } else {
+        document.getElementById('errMsg').textContent = data.error || 'Invalid username or password';
+        box.classList.add('show');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+      }
+    } catch {
+      document.getElementById('errMsg').textContent = 'Connection failed. Please try again.';
+      box.classList.add('show');
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HR Registration — Gradient M</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;min-height:100vh;display:flex;background:#fff}
+    .left{width:500px;flex-shrink:0;display:flex;flex-direction:column;padding:0;background:#fff;border-right:2px solid #E8ECF0}
+    .logo-bar{padding:28px 40px 0}
+    .logo-bar img{height:54px;width:auto;object-fit:contain}
+    .form-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 40px 40px}
+    .eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#F7941D;margin-bottom:8px}
+    h1{font-size:26px;font-weight:800;color:#1a2738;margin-bottom:5px}
+    .sub{font-size:13px;color:#94A3B8;margin-bottom:28px}
+    .frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .field{margin-bottom:18px}
+    .field label{display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:7px}
+    .ibox{position:relative;display:flex;align-items:center}
+    .ibox input{width:100%;padding:12px 44px 12px 14px;border:2px solid #E8ECF0;border-radius:12px;font-size:14px;color:#1e293b;background:#FAFBFC;outline:none;transition:all .2s}
+    .ibox input::placeholder{color:#C4C9D4}
+    .ibox input:focus{border-color:#F7941D;background:#fff;box-shadow:0 0 0 4px rgba(247,148,29,.10)}
+    .eye{position:absolute;right:12px;background:none;border:none;cursor:pointer;color:#C4C9D4;font-size:14px;padding:4px;transition:color .2s}
+    .eye:hover{color:#F7941D}
+    .sbars{display:flex;gap:4px;margin-top:8px}
+    .sb{flex:1;height:4px;border-radius:2px;background:#E8ECF0;transition:all .3s}
+    .slbl{font-size:11px;color:#94A3B8;margin-top:4px}
+    .err{display:none;align-items:center;gap:9px;padding:11px 14px;background:#FFF5F5;border:1.5px solid #FED7D7;border-radius:11px;font-size:13px;color:#C53030;margin-bottom:14px}
+    .err.show{display:flex}
+    .suc{display:none;align-items:center;gap:9px;padding:11px 14px;background:#F0FFF4;border:1.5px solid #C6F6D5;border-radius:11px;font-size:13px;color:#15803D;margin-bottom:14px}
+    .suc.show{display:flex}
+    .btn-go{width:100%;padding:14px;border-radius:13px;border:none;cursor:pointer;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(135deg,#F7941D,#E07B0A);box-shadow:0 6px 20px rgba(247,148,29,.35);transition:all .2s;display:flex;align-items:center;justify-content:center;gap:9px}
+    .btn-go:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(247,148,29,.45)}
+    .links{margin-top:20px;display:flex;flex-direction:column;gap:10px;text-align:center}
+    .links a{font-size:13px;color:#F7941D;font-weight:700;text-decoration:none}
+    .links a:hover{text-decoration:underline}
+    .back a{font-size:13px;color:#C4C9D4;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:color .2s}
+    .back a:hover{color:#2D3E50}
+    .right{flex:1;background:linear-gradient(155deg,#1C2B3A 0%,#2D3E50 40%,#1a2030 75%,#2a1800 100%);display:flex;align-items:center;justify-content:center;padding:48px;position:relative;overflow:hidden}
+    .right::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 14%,rgba(247,148,29,.22) 0%,transparent 50%),radial-gradient(ellipse at 14% 84%,rgba(247,148,29,.12) 0%,transparent 45%)}
+    .ri{position:relative;z-index:1;max-width:360px;text-align:center}
+    .ri h2{font-size:26px;font-weight:900;color:#fff;margin-bottom:10px;line-height:1.25}
+    .ri h2 .org{color:#F7941D}
+    .ri p{font-size:14px;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:28px}
+    .steps{display:flex;flex-direction:column;gap:10px;text-align:left}
+    .step{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:13px;padding:13px 16px}
+    .sn{width:30px;height:30px;border-radius:8px;background:#F7941D;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .st{font-size:13px;color:rgba(255,255,255,.8);font-weight:500}
+    @media(max-width:800px){.right{display:none}.left{width:100%;border-right:none;min-height:100vh}}
+    @media(max-width:500px){.frow{grid-template-columns:1fr}.logo-bar{padding:20px 20px 0}.form-wrap{padding:16px 20px 32px}}
+  </style>
+</head>
+<body>
+<div class="left">
+  <div class="logo-bar">
+    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Gradient M IT Consulting & Services">
+  </div>
+  <div class="form-wrap">
+    <p class="eyebrow">New to the platform?</p>
+    <h1>Create HR Account</h1>
+    <p class="sub">Register for access — admin approval required before login</p>
+
+    <form id="regForm" autocomplete="on" onsubmit="doRegister(event)">
+      <div class="frow">
+        <div class="field">
+          <label>Username</label>
+          <div class="ibox"><input type="text" id="username" required autocomplete="username" placeholder="Choose a username"></div>
+        </div>
+        <div class="field">
+          <label>Email Address</label>
+          <div class="ibox"><input type="email" id="email" required autocomplete="email" placeholder="your@email.com"></div>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <div class="ibox">
+            <input type="password" id="password" required autocomplete="new-password" placeholder="Create a password" oninput="pwdStrength(this.value)">
+            <button type="button" class="eye" onclick="togglePwd('password',this)"><i class="fas fa-eye"></i></button>
+          </div>
+          <div class="sbars"><div class="sb" id="s1"></div><div class="sb" id="s2"></div><div class="sb" id="s3"></div><div class="sb" id="s4"></div></div>
+          <div class="slbl" id="slbl"></div>
+        </div>
+        <div class="field">
+          <label>Confirm Password</label>
+          <div class="ibox">
+            <input type="password" id="confirm" required autocomplete="new-password" placeholder="Repeat password">
+            <button type="button" class="eye" onclick="togglePwd('confirm',this)"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="err" id="errBox"><i class="fas fa-exclamation-circle"></i><span id="errMsg"></span></div>
+      <div class="suc" id="sucBox"><i class="fas fa-check-circle"></i><span id="sucMsg"></span></div>
+      <button type="submit" class="btn-go"><i class="fas fa-user-plus"></i> Create HR Account</button>
+    </form>
+
+    <div class="links">
+      <div>Already have an account? <a href="/login?role=hr">Sign In</a></div>
+      <div class="back"><a href="/"><i class="fas fa-chevron-left"></i> Back to Home</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="right">
+  <div class="ri">
+    <h2>Join <span class="org">Gradient M</span><br>Interview Platform</h2>
+    <p>Once approved by an admin, you can conduct AI-powered voice interviews and access candidate reports.</p>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div class="st">Create your HR account here</div></div>
+      <div class="step"><div class="sn">2</div><div class="st">Admin reviews &amp; approves your access</div></div>
+      <div class="step"><div class="sn">3</div><div class="st">Log in and start interviewing candidates</div></div>
+      <div class="step"><div class="sn">4</div><div class="st">Get AI-generated candidate reports instantly</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function togglePwd(id, btn) {
+  const f = document.getElementById(id);
+  const show = f.type === 'password';
+  f.type = show ? 'text' : 'password';
+  btn.querySelector('i').className = show ? 'fas fa-eye-slash' : 'fas fa-eye';
+}
+function pwdStrength(val) {
+  const c=['#EF4444','#F97316','#EAB308','#22C55E'], l=['Weak','Fair','Good','Strong'];
+  let s=0;
+  if(val.length>=8)s++;if(/[A-Z]/.test(val))s++;if(/[0-9]/.test(val))s++;if(/[^A-Za-z0-9]/.test(val))s++;
+  [1,2,3,4].forEach(i=>{ document.getElementById('s'+i).style.background=i<=s?c[s-1]:'#E8ECF0'; });
+  const lbl=document.getElementById('slbl');
+  lbl.textContent=val.length?(l[s-1]||''):''; lbl.style.color=s>0?c[s-1]:'#94A3B8';
+}
+async function doRegister(e) {
+  e.preventDefault();
+  const eb=document.getElementById('errBox'),em=document.getElementById('errMsg');
+  const sb=document.getElementById('sucBox'),sm=document.getElementById('sucMsg');
+  eb.classList.remove('show'); sb.classList.remove('show');
+  const pwd=document.getElementById('password').value;
+  if(pwd!==document.getElementById('confirm').value){ em.textContent='Passwords do not match.'; eb.classList.add('show'); return; }
+  if(pwd.length<8){ em.textContent='Password must be at least 8 characters.'; eb.classList.add('show'); return; }
+  try {
+    const res=await fetch('/api/hr/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:document.getElementById('username').value.trim(),email:document.getElementById('email').value.trim(),password:pwd})});
+    const data=await res.json();
+    if(data.success){ sm.textContent='Account created! Waiting for admin approval.'; sb.classList.add('show'); setTimeout(()=>window.location.href='/login?role=hr',2500); }
+    else{ em.textContent=data.error||'Registration failed.'; eb.classList.add('show'); }
+  } catch { em.textContent='Registration failed. Please try again.'; eb.classList.add('show'); }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HR Access Management — Gradient M</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+
+:root{
+  --orange:#F7941D;--orange-d:#E07B0A;
+  --navy:#2D3E50;--navy-d:#1C2B3A;
+  --bg:#F4F6F9;--surface:#fff;
+  --border:#E8ECF0;--text:#1a2738;
+  --muted:#64748B;--light:#94A3B8;
+  --r:14px;--r-lg:20px;
+  --sh:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.05);
+  --sh-md:0 4px 20px rgba(0,0,0,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* ── NAVBAR ── */
+.gm-nav{background:#fff;border-bottom:2px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.gm-nav-inner{max-width:1400px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gm-brand{display:flex;align-items:center;gap:0;flex-shrink:0}
+.gm-brand img{height:50px;width:auto;object-fit:contain}
+.gm-brand-div{width:2px;height:32px;background:var(--border);margin:0 14px}
+.gm-brand-text .page-name{font-size:15px;font-weight:700;color:var(--navy);line-height:1}
+.gm-brand-text .page-sub{font-size:11px;color:var(--light);margin-top:3px}
+.gm-nav-links{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.gm-nl{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;transition:all .15s;white-space:nowrap}
+.gm-nl:hover{background:var(--bg);color:var(--navy)}
+.gm-nl.active{background:#FFF3E0;color:var(--orange);font-weight:600}
+.gm-btn-n{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;transition:all .15s;white-space:nowrap;border:none;cursor:pointer}
+.gm-btn-orange{background:var(--orange);color:#fff;box-shadow:0 3px 10px rgba(247,148,29,.28)}.gm-btn-orange:hover{background:var(--orange-d)}
+.gm-btn-logout{background:#FFF1F0;color:#DC2626;border:1.5px solid #FFCDD2}.gm-btn-logout:hover{background:#FEE2E2}
+
+/* ── PAGE WRAPPERS ── */
+.gm-page{max-width:1400px;margin:0 auto;padding:28px 24px 56px}
+.gm-page-sm{max-width:900px;margin:0 auto;padding:28px 24px 56px}
+
+/* ── CARDS ── */
+.gm-card{background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh);border:1px solid var(--border)}
+.gm-card-pad{padding:24px}
+
+/* ── SECTION HEADER ── */
+.gm-sh{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.gm-sh-icon{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;color:#fff}
+.gm-sh-icon.orange{background:linear-gradient(135deg,var(--orange),var(--orange-d));box-shadow:0 4px 12px rgba(247,148,29,.28)}
+.gm-sh-icon.navy{background:linear-gradient(135deg,var(--navy),var(--navy-d));box-shadow:0 4px 12px rgba(45,62,80,.22)}
+.gm-sh-title{font-size:17px;font-weight:700;color:var(--navy)}
+.gm-sh-sub{font-size:13px;color:var(--light);margin-top:2px}
+
+/* ── STATS ── */
+.gm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.gm-stat{background:#fff;border-radius:var(--r);box-shadow:var(--sh);border:1px solid var(--border);padding:20px 22px;display:flex;align-items:center;gap:16px}
+.gm-stat-ico{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px}
+.gm-stat-num{font-size:30px;font-weight:800;color:var(--navy);line-height:1}
+.gm-stat-lbl{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+
+/* ── BADGES ── */
+.gm-badge{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600}
+.bh{background:#DCFCE7;color:#15803D}.bc{background:#FEF9C3;color:#92400E}.br{background:#FEE2E2;color:#B91C1C}
+.ba{background:#DCFCE7;color:#15803D}.bp{background:#FEF3C7;color:#92400E}.bd{background:#FEE2E2;color:#B91C1C}
+.bb{background:#DBEAFE;color:#1D40AF}.bo{background:#FFF3E0;color:#E07B0A}
+
+/* ── BUTTONS ── */
+.gm-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:10px;font-size:13px;font-weight:600;border:none;cursor:pointer;transition:all .15s;text-decoration:none}
+.gm-btn-lg{padding:12px 22px;font-size:14px}
+.gm-primary{background:var(--orange);color:#fff;box-shadow:0 3px 10px rgba(247,148,29,.28)}.gm-primary:hover{background:var(--orange-d);transform:translateY(-1px)}
+.gm-secondary{background:var(--navy);color:#fff;box-shadow:0 3px 10px rgba(45,62,80,.20)}.gm-secondary:hover{background:var(--navy-d);transform:translateY(-1px)}
+.gm-danger{background:#FEE2E2;color:#DC2626;border:1px solid #FECACA}.gm-danger:hover{background:#FECACA}
+.gm-success{background:#DCFCE7;color:#15803D;border:1px solid #BBF7D0}.gm-success:hover{background:#BBF7D0}
+.gm-ghost{background:transparent;color:var(--muted);border:1.5px solid var(--border)}.gm-ghost:hover{background:var(--bg);color:var(--navy)}
+
+/* ── INPUTS ── */
+.gm-input{width:100%;padding:11px 14px;border:2px solid var(--border);border-radius:12px;font-size:14px;color:var(--text);background:#FAFBFC;outline:none;transition:all .2s}
+.gm-input:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 4px rgba(247,148,29,.10)}
+.gm-input::placeholder{color:#C4C9D4}
+.gm-select{width:100%;padding:11px 14px;border:2px solid var(--border);border-radius:12px;font-size:14px;color:var(--text);background:#FAFBFC;outline:none;transition:all .2s;cursor:pointer}
+.gm-select:focus{border-color:var(--orange);background:#fff}
+.gm-textarea{width:100%;padding:11px 14px;border:2px solid var(--border);border-radius:12px;font-size:14px;color:var(--text);background:#FAFBFC;outline:none;transition:all .2s;resize:vertical;min-height:90px}
+.gm-textarea:focus{border-color:var(--orange);background:#fff}
+.gm-label{display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:7px}
+.gm-field{margin-bottom:18px}
+
+/* ── TABLE ── */
+.gm-table-wrap{overflow-x:auto}
+.gm-table{width:100%;border-collapse:collapse}
+.gm-table thead th{padding:12px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);background:#F8FAFC;border-bottom:2px solid var(--border)}
+.gm-table tbody tr{border-bottom:1px solid #F4F6F9;transition:background .15s}
+.gm-table tbody tr:hover{background:#FFFBF5}
+.gm-table tbody td{padding:13px 16px;font-size:14px;color:#334155;vertical-align:middle}
+
+/* ── ALERTS ── */
+.gm-alert{display:none;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:500}
+.gm-ok{background:#F0FFF4;border:1.5px solid #C6F6D5;color:#15803D}
+.gm-warn{background:#FFFBEB;border:1.5px solid #FDE68A;color:#92400E}
+.gm-err{background:#FFF5F5;border:1.5px solid #FED7D7;color:#C53030}
+
+/* ── MODAL ── */
+.gm-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(3px);z-index:999;align-items:center;justify-content:center;padding:16px}
+.gm-modal-overlay.open{display:flex}
+.gm-modal{background:#fff;border-radius:22px;box-shadow:0 25px 60px rgba(0,0,0,.2);width:100%;max-width:680px;max-height:90vh;overflow-y:auto}
+.gm-modal-hd{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.gm-modal-title{font-size:18px;font-weight:700;color:var(--navy)}
+.gm-modal-close{width:32px;height:32px;border-radius:8px;border:none;background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;transition:all .15s}
+.gm-modal-close:hover{background:var(--border);color:var(--navy)}
+.gm-modal-body{padding:24px}
+
+/* ── TOAST ── */
+.gm-toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;z-index:9999;opacity:0;pointer-events:none;transition:all .3s;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.gm-toast.show{opacity:1}
+.gm-toast.ok{background:#DCFCE7;color:#15803D}
+.gm-toast.er{background:#FEE2E2;color:#B91C1C}
+.gm-toast.wa{background:#FEF9C3;color:#92400E}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){.gm-stats{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.gm-stats{grid-template-columns:1fr}.gm-nav-links{gap:2px}.gm-nl{padding:7px 9px;font-size:12px}}
+
+
+  </style>
+</head>
+<body>
+<nav class="gm-nav">
+  <div class="gm-nav-inner">
+    <div class="gm-brand">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Gradient M">
+      <div class="gm-brand-div"></div>
+      <div class="gm-brand-text">
+        <div class="page-name">HR Access</div>
+        <div class="page-sub">Manage HR user access</div>
+      </div>
+    </div>
+    <div class="gm-nav-links"><a href="/admin" class="gm-nl"><i class="fas fa-cog"></i>Settings</a>
+<a href="/admin/dashboard" class="gm-nl"><i class="fas fa-chart-line"></i>Dashboard</a>
+<a href="/admin/jd" class="gm-nl"><i class="fas fa-briefcase"></i>Job Descs</a>
+<a href="/admin/hr-access" class="gm-nl active"><i class="fas fa-users-cog"></i>HR Access</a>
+<a href="/admin/scoring-config" class="gm-nl"><i class="fas fa-sliders-h"></i>Scoring</a>
+<a href="/interview" class="gm-btn-n gm-btn-orange"><i class="fas fa-microphone"></i>Interview</a>
+<a href="/logout" class="gm-btn-n gm-btn-logout"><i class="fas fa-sign-out-alt"></i>Logout</a></div>
+  </div>
+</nav>
+<div id="gmToast" class="gm-toast"></div>
+
+<div class="gm-page">
+  <div class="gm-stats">
+    <div class="gm-stat"><div class="gm-stat-ico" style="background:#DBEAFE"><i class="fas fa-users" style="color:#1D40AF"></i></div><div><div class="gm-stat-num" id="totalHR">0</div><div class="gm-stat-lbl">Total HR</div></div></div>
+    <div class="gm-stat"><div class="gm-stat-ico" style="background:#DCFCE7"><i class="fas fa-check-circle" style="color:#15803D"></i></div><div><div class="gm-stat-num" id="activeHR" style="color:#15803D">0</div><div class="gm-stat-lbl">Active</div></div></div>
+    <div class="gm-stat"><div class="gm-stat-ico" style="background:#FEF9C3"><i class="fas fa-clock" style="color:#92400E"></i></div><div><div class="gm-stat-num" id="pendingHR" style="color:#92400E">0</div><div class="gm-stat-lbl">Pending</div></div></div>
+    <div class="gm-stat"><div class="gm-stat-ico" style="background:#FEE2E2"><i class="fas fa-ban" style="color:#B91C1C"></i></div><div><div class="gm-stat-num" id="deniedHR" style="color:#B91C1C">0</div><div class="gm-stat-lbl">Denied</div></div></div>
+  </div>
+
+  <div class="gm-card" style="margin-bottom:20px">
+    <div class="gm-modal-hd" style="border-radius:20px 20px 0 0">
+      <span class="gm-modal-title" style="font-size:16px"><i class="fas fa-users" style="color:#F7941D;margin-right:8px"></i>HR Users</span>
+      <button class="gm-btn gm-primary" onclick="loadHRUsers()"><i class="fas fa-sync-alt"></i>Refresh</button>
+    </div>
+    <div class="gm-table-wrap">
+      <table class="gm-table">
+        <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Logins</th><th>Last Login</th><th>Actions</th><th>Delete</th></tr></thead>
+        <tbody id="hrUsersTable"><tr><td colspan="7" style="text-align:center;padding:40px;color:#94A3B8"><i class="fas fa-spinner fa-spin" style="margin-right:8px"></i>Loading...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="gm-card gm-card-pad">
+    <div style="font-size:15px;font-weight:700;color:#2D3E50;margin-bottom:16px"><i class="fas fa-history" style="color:#F7941D;margin-right:8px"></i>Recent Login Activity</div>
+    <div id="activityLog" style="display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto">
+      <div style="text-align:center;color:#94A3B8;font-size:13px;padding:20px">No recent activity</div>
+    </div>
+  </div>
+</div>
+
+<script>
+let cachedUsers=[];
+
+function fmtDate(ts){
+  if(!ts) return 'Never';
+  const raw=ts.endsWith('Z')||ts.includes('+')?ts:ts+'Z';
+  const d=new Date(raw);
+  if(isNaN(d.getTime())) return ts;
+  return d.toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true});
+}
+
+async function loadHRUsers(){
+  try{
+    const r=await fetch('/api/admin/hr-users');
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    if(d.success){cachedUsers=d.users;updateStats(d.stats);renderUsers(d.users);renderActivity(d.activity||[]);}
+    else throw new Error(d.error||'Failed');
+  }catch(e){showToast('Failed to load HR users: '+e.message,'er');}
+}
+function updateStats(s){
+  document.getElementById('totalHR').textContent=s.total;
+  document.getElementById('activeHR').textContent=s.active;
+  document.getElementById('pendingHR').textContent=s.pending;
+  document.getElementById('deniedHR').textContent=s.denied;
+}
+function renderUsers(users){
+  const tbody=document.getElementById('hrUsersTable');
+  if(!users.length){tbody.innerHTML='<tr><td colspan="7" style="text-align:center;padding:40px;color:#94A3B8">No HR users registered yet</td></tr>';return;}
+  const sc={'approved':'ba','pending':'bp','denied':'bd'};
+  tbody.innerHTML=users.map(u=>`<tr>
+    <td style="font-weight:600">${u.username||'N/A'}</td>
+    <td style="color:#64748B">${u.email||'N/A'}</td>
+    <td><span class="gm-badge ${sc[u.status]||'bb'}">${u.status||'pending'}</span></td>
+    <td style="color:#64748B">${u.login_count||0}</td>
+    <td style="color:#94A3B8;font-size:13px">${fmtDate(u.last_login)}</td>
+    <td>${getActionBtns(u)}</td>
+    <td><button onclick="deleteUser('${u.username}')" class="gm-btn gm-danger"><i class="fas fa-trash"></i>Delete</button></td>
+  </tr>`).join('');
+}
+function getActionBtns(u){
+  const n=u.username||'';
+  if(u.status==='pending') return `<div style="display:flex;gap:6px"><button onclick="approveUser('${n}')" class="gm-btn gm-success"><i class="fas fa-check"></i>Approve</button><button onclick="denyUser('${n}')" class="gm-btn gm-danger"><i class="fas fa-times"></i>Deny</button></div>`;
+  if(u.status==='approved') return `<button onclick="denyUser('${n}')" class="gm-btn" style="background:#FEF9C3;color:#92400E;border:1px solid #FDE68A"><i class="fas fa-ban"></i>Revoke</button>`;
+  return `<button onclick="approveUser('${n}')" class="gm-btn gm-success"><i class="fas fa-check"></i>Approve</button>`;
+}
+function renderActivity(act){
+  const log=document.getElementById('activityLog');
+  if(!act.length){log.innerHTML='<div style="text-align:center;color:#94A3B8;font-size:13px;padding:20px">No recent activity</div>';return;}
+  log.innerHTML=act.map(a=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;background:#F4F6F9;border-radius:12px;padding:12px 16px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:36px;height:36px;border-radius:50%;background:${a.action==='login'?'#DCFCE7':'#FEE2E2'};display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <i class="fas fa-${a.action==='login'?'sign-in-alt':'sign-out-alt'}" style="color:${a.action==='login'?'#15803D':'#B91C1C'};font-size:13px"></i>
+        </div>
+        <div><div style="font-weight:600;font-size:14px;color:#1a2738">${a.username}</div><div style="font-size:12px;color:#94A3B8">${a.action==='login'?'Logged in':'Logged out'}</div></div>
+      </div>
+      <div style="font-size:12px;color:#94A3B8">${fmtDate(a.timestamp)}</div>
+    </div>`).join('');
+}
+async function approveUser(un){
+  if(!confirm('Approve user "'+un+'"?'))return;
+  updateUserUI(un,'approved');
+  try{const r=await fetch('/api/admin/hr-access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:un,action:'approve'})});const d=await r.json();if(!d.success){await loadHRUsers();showToast('Failed to approve user','er');}else{showToast('User approved successfully','ok');}}
+  catch{await loadHRUsers();showToast('Failed to approve user','er');}
+}
+async function denyUser(un){
+  if(!confirm('Deny access for "'+un+'"?'))return;
+  updateUserUI(un,'denied');
+  try{const r=await fetch('/api/admin/hr-access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:un,action:'deny'})});const d=await r.json();if(!d.success){await loadHRUsers();showToast('Failed to deny user','er');}else{showToast('User access denied','ok');}}
+  catch{await loadHRUsers();showToast('Failed to deny user','er');}
+}
+async function deleteUser(un){
+  if(!confirm('Delete user "'+un+'"? This cannot be undone.'))return;
+  cachedUsers=cachedUsers.filter(u=>u.username!==un);
+  const s={total:cachedUsers.length,active:cachedUsers.filter(u=>u.status==='approved').length,pending:cachedUsers.filter(u=>u.status==='pending').length,denied:cachedUsers.filter(u=>u.status==='denied').length};
+  updateStats(s);renderUsers(cachedUsers);
+  try{const r=await fetch('/api/admin/hr-access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:un,action:'delete'})});const d=await r.json();if(!d.success){await loadHRUsers();showToast('Failed to delete user','er');}else{showToast('User deleted','ok');}}
+  catch{await loadHRUsers();showToast('Failed to delete user','er');}
+}
+function updateUserUI(un,status){
+  const u=cachedUsers.find(u=>u.username===un);if(u)u.status=status;
+  const s={total:cachedUsers.length,active:cachedUsers.filter(u=>u.status==='approved').length,pending:cachedUsers.filter(u=>u.status==='pending').length,denied:cachedUsers.filter(u=>u.status==='denied').length};
+  updateStats(s);renderUsers(cachedUsers);
+}
+setInterval(loadHRUsers,60000);
+loadHRUsers();
+</script>
+<script>
+function showToast(msg, type='ok'){
+  const t=document.getElementById('gmToast');
+  if(!t)return;
+  t.textContent=msg;
+  t.className='gm-toast show '+type;
+  clearTimeout(t._t);
+  t._t=setTimeout(()=>t.className='gm-toast '+type,3500);
+}
+function showAlert(id, msg, type='ok'){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.className='gm-alert gm-'+type;
+  el.innerHTML='<i class="fas fa-'+(type==='ok'?'check-circle':type==='warn'?'exclamation-triangle':'exclamation-circle')+'"></i><span>'+msg+'</span>';
+  el.style.display='flex';
+  clearTimeout(el._t);
+  el._t=setTimeout(()=>el.style.display='none',6000);
+}
+</script>
+</body></html>

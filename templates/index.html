@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Interview — Gradient M</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://aka.ms/csspeech/jsbrowserpackageraw"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="{{ url_for('static', filename='js/voice-handler.js') }}"></script>
+    <style>
+        /* ═══════════════════════════════════════════════════
+           GRADIENT M DESIGN TOKENS
+        ═══════════════════════════════════════════════════ */
+        :root {
+            --gm-navy:    #2D3E50;
+            --gm-navy-d:  #1C2B3A;
+            --gm-orange:  #F7941D;
+            --gm-orange-d:#E07B0A;
+            --gm-bg:      #F4F6F9;
+            --gm-white:   #ffffff;
+            --gm-border:  #E8ECF0;
+            --gm-text:    #1a2738;
+            --gm-muted:   #64748B;
+            --gm-light:   #94A3B8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background: var(--gm-bg);
+            color: var(--gm-text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ═══════════════════════════════════════════════════
+           WHITE NAVBAR
+        ═══════════════════════════════════════════════════ */
+        .gm-nav {
+            background: #fff;
+            border-bottom: 2px solid var(--gm-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,.06);
+            flex-shrink: 0;
+        }
+        .gm-nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 28px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .gm-brand { display: flex; align-items: center; flex-shrink: 0; }
+        .gm-brand img { height: 50px; width: auto; object-fit: contain; }
+        .gm-brand-div { width: 2px; height: 32px; background: var(--gm-border); margin: 0 14px; }
+        .gm-brand-text .pn { font-size: 15px; font-weight: 700; color: var(--gm-navy); line-height: 1; }
+        .gm-brand-text .ps { font-size: 11px; color: var(--gm-light); margin-top: 3px; }
+        .nav-acts { display: flex; align-items: center; gap: 10px; }
+        .live-badge {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: #FFF3E0; border: 1.5px solid rgba(247,148,29,.3);
+            border-radius: 999px; padding: 7px 16px;
+            font-size: 13px; font-weight: 600; color: var(--gm-orange-d);
+        }
+        .live-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: #22c55e; animation: livepulse 2s infinite;
+        }
+        @keyframes livepulse {
+            0%,100% { box-shadow: 0 0 0 0 rgba(34,197,94,.4); }
+            50%      { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
+        }
+        .nav-btn {
+            display: inline-flex; align-items: center; gap: 7px;
+            border-radius: 10px; padding: 8px 16px;
+            font-size: 13px; font-weight: 600; text-decoration: none;
+            transition: all .15s; white-space: nowrap;
+        }
+        .nav-btn-ghost { background: var(--gm-bg); border: 1.5px solid var(--gm-border); color: var(--gm-muted); }
+        .nav-btn-ghost:hover { background: #fff; color: var(--gm-navy); border-color: var(--gm-navy); }
+        .nav-btn-logout { background: #FFF1F0; border: 1.5px solid #FFCDD2; color: #DC2626; }
+        .nav-btn-logout:hover { background: #FEE2E2; }
+
+        /* ═══════════════════════════════════════════════════
+           PAGE BODY
+        ═══════════════════════════════════════════════════ */
+        #root {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--gm-bg);
+            position: relative;
+        }
+        #root::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 8% 18%, rgba(247,148,29,.05) 0%, transparent 45%),
+                radial-gradient(ellipse at 92% 82%, rgba(45,62,80,.04) 0%, transparent 45%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        #mainContent {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 32px 20px 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ═══════════════════════════════════════════════════
+           OVERRIDE TAILWIND COLOURS FROM app.js
+           (purple → navy/orange, pink → orange, indigo → navy)
+        ═══════════════════════════════════════════════════ */
+
+        /* ── Setup card wrapper ── */
+        #mainContent .bg-white\/90 {
+            background: #fff !important;
+            backdrop-filter: none !important;
+            border-radius: 20px !important;
+            box-shadow: 0 4px 24px rgba(0,0,0,.08) !important;
+            border: 1.5px solid var(--gm-border) !important;
+        }
+
+        /* ── Section icon (purple→navy/orange gradient) ── */
+        #mainContent .bg-gradient-to-br.from-purple-600.to-pink-600 {
+            background: linear-gradient(135deg, var(--gm-navy), var(--gm-orange)) !important;
+        }
+
+        /* ── Section heading gradient text ── */
+        #mainContent .bg-gradient-to-r.from-purple-600.to-pink-600 {
+            background: linear-gradient(90deg, var(--gm-navy), var(--gm-orange)) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+        }
+        #mainContent .from-green-600.to-emerald-600 {
+            background: linear-gradient(90deg, var(--gm-navy), var(--gm-orange)) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+        }
+
+        /* ── Labels (purple→navy) ── */
+        #mainContent label.text-purple-700,
+        #mainContent .text-purple-700 { color: var(--gm-navy) !important; }
+        #mainContent .text-purple-500,
+        #mainContent i.text-purple-500 { color: var(--gm-orange) !important; }
+        #mainContent .text-indigo-600 { color: var(--gm-orange) !important; }
+        #mainContent .text-indigo-400 { color: var(--gm-orange) !important; }
+
+        /* ── Input fields (purple focus → orange) ── */
+        #mainContent input,
+        #mainContent textarea,
+        #mainContent select {
+            background: #FAFBFC !important;
+            border: 2px solid var(--gm-border) !important;
+            border-radius: 12px !important;
+            padding: 12px 16px !important;
+            font-size: 14px !important;
+            color: var(--gm-text) !important;
+            outline: none !important;
+            transition: all .2s !important;
+            width: 100% !important;
+        }
+        #mainContent input:focus,
+        #mainContent textarea:focus,
+        #mainContent select:focus {
+            border-color: var(--gm-orange) !important;
+            background: #fff !important;
+            box-shadow: 0 0 0 4px rgba(247,148,29,.10) !important;
+        }
+        #mainContent input.bg-slate-900 {
+            background: #1C2B3A !important;
+            color: #86efac !important;
+            border-color: #334155 !important;
+            font-family: 'Courier New', monospace !important;
+        }
+
+        /* ── History toggle button ── */
+        #mainContent .bg-slate-100 {
+            background: var(--gm-bg) !important;
+            border: 1.5px solid var(--gm-border) !important;
+            border-radius: 12px !important;
+            color: var(--gm-muted) !important;
+            font-weight: 600 !important;
+        }
+        #mainContent .bg-slate-100:hover { background: #E8ECF0 !important; color: var(--gm-navy) !important; }
+
+        /* ── Question type buttons ── */
+        #mainContent [id^="qtype-"] {
+            border-radius: 10px !important;
+            font-size: 13px !important;
+            font-weight: 600 !important;
+            padding: 10px 14px !important;
+            transition: all .2s !important;
+            border: 2px solid var(--gm-border) !important;
+            background: #fff !important;
+            color: var(--gm-muted) !important;
+        }
+        #mainContent [id^="qtype-"]:hover {
+            border-color: var(--gm-orange) !important;
+            color: var(--gm-orange-d) !important;
+            background: #FFF3E0 !important;
+        }
+        /* Active question type - originally from-purple-600 to-pink-600 */
+        #mainContent [id^="qtype-"].bg-gradient-to-r,
+        #mainContent [id^="qtype-"].from-purple-600 {
+            background: linear-gradient(135deg, var(--gm-navy), var(--gm-orange)) !important;
+            color: #fff !important;
+            border-color: transparent !important;
+            box-shadow: 0 4px 14px rgba(247,148,29,.28) !important;
+            transform: translateY(-1px) !important;
+        }
+
+        /* ── Start Interview button ── */
+        #mainContent button[type="submit"],
+        #mainContent .from-purple-600.via-pink-600 {
+            background: linear-gradient(135deg, var(--gm-navy), var(--gm-orange)) !important;
+            border-radius: 13px !important;
+            padding: 14px 24px !important;
+            font-size: 15px !important;
+            font-weight: 700 !important;
+            color: #fff !important;
+            border: none !important;
+            box-shadow: 0 6px 20px rgba(247,148,29,.30) !important;
+            transition: all .2s !important;
+            width: 100% !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 9px !important;
+        }
+        #mainContent button[type="submit"]:hover {
+            opacity: .92 !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 10px 28px rgba(247,148,29,.40) !important;
+        }
+
+        /* ── Transcription bar ── */
+        #mainContent .bg-purple-50 {
+            background: #FFF3E0 !important;
+            border: 1.5px solid rgba(247,148,29,.25) !important;
+            border-radius: 12px !important;
+        }
+        #mainContent .text-purple-700 { color: var(--gm-navy) !important; }
+        #mainContent .text-purple-500 { color: var(--gm-orange) !important; }
+
+        /* ── Transcription toggle ON color ── */
+        #mainContent #transcriptionToggle.bg-green-500 { background: #22c55e !important; }
+
+        /* ── History panel ── */
+        #mainContent #historyPanel {
+            background: var(--gm-bg) !important;
+            border: 1.5px solid var(--gm-border) !important;
+            border-radius: 14px !important;
+        }
+
+        /* ── Loading / generating screen ── */
+        #mainContent .border-t-white { border-top-color: var(--gm-orange) !important; }
+        #mainContent .border-white\/30 { border-color: var(--gm-border) !important; }
+        #mainContent .text-white.text-2xl i,
+        #mainContent .text-white { color: var(--gm-text) !important; }
+        #mainContent .border-8.border-white\/30 {
+            border-color: var(--gm-border) !important;
+            border-top-color: var(--gm-orange) !important;
+        }
+
+        /* ── Loading card ── */
+        #mainContent .bg-white\/90.backdrop-blur-md.p-6 {
+            background: #fff !important;
+            border: 1.5px solid var(--gm-border) !important;
+            border-radius: 18px !important;
+            box-shadow: 0 4px 20px rgba(0,0,0,.08) !important;
+        }
+
+        /* ═══════════════════════════════════════════════════
+           INTERVIEW ROOM
+        ═══════════════════════════════════════════════════ */
+        /* Left sidebar */
+        #mainContent .bg-slate-900 {
+            background: var(--gm-navy-d) !important;
+        }
+        #mainContent .bg-slate-800 {
+            background: var(--gm-navy) !important;
+        }
+        #mainContent .bg-slate-700 { background: #3a5068 !important; }
+        #mainContent .border-slate-700 { border-color: #3a5068 !important; }
+        #mainContent .border-slate-800 { border-color: var(--gm-navy) !important; }
+        #mainContent .hover\:bg-slate-700:hover { background: #3a5068 !important; }
+
+        /* Progress bar */
+        #mainContent .bg-indigo-500 { background: var(--gm-orange) !important; }
+
+        /* Question tracker circles */
+        #mainContent .border-indigo-400 { border-color: var(--gm-orange) !important; }
+        #mainContent .text-indigo-400 { color: var(--gm-orange) !important; }
+        #mainContent .shadow-indigo-900\/50 { box-shadow: 0 4px 14px rgba(247,148,29,.3) !important; }
+
+        /* Active mic circle */
+        #mainContent .bg-indigo-600 { background: var(--gm-navy) !important; }
+        #mainContent .bg-red-500 { background: #ef4444 !important; }
+        #mainContent .bg-red-500\/30 { background: rgba(239,68,68,.3) !important; }
+
+        /* Transcript box */
+        #mainContent .bg-slate-50 { background: #F8FAFC !important; }
+        #mainContent .bg-slate-100 { background: var(--gm-bg) !important; }
+
+        /* Retry / Back buttons */
+        #mainContent button.bg-slate-800,
+        #mainContent .hover\:bg-slate-700 {
+            background: var(--gm-navy) !important;
+            color: #fff !important;
+            border-radius: 10px !important;
+            font-weight: 600 !important;
+        }
+        #mainContent button.bg-slate-800:hover { background: var(--gm-navy-d) !important; }
+
+        /* Code editor run/submit buttons */
+        #mainContent .bg-green-600 { background: #16a34a !important; }
+        #mainContent .bg-green-600:hover { background: #15803d !important; }
+        #mainContent .bg-indigo-600 { background: var(--gm-navy) !important; }
+        #mainContent .bg-indigo-600:hover,
+        #mainContent .hover\:bg-indigo-700:hover { background: var(--gm-navy-d) !important; }
+
+        /* ═══════════════════════════════════════════════════
+           REPORT SCREEN
+        ═══════════════════════════════════════════════════ */
+        /* Report header bar */
+        #mainContent #reportContent > div > .bg-slate-900 {
+            background: linear-gradient(135deg, var(--gm-navy-d), var(--gm-navy)) !important;
+            border-radius: 20px 20px 0 0 !important;
+        }
+
+        /* Score text */
+        #mainContent .text-green-400 { color: #22c55e !important; }
+
+        /* Hire/Consider/Reject rec badges */
+        #mainContent .bg-green-500\/20 { background: rgba(34,197,94,.15) !important; }
+        #mainContent .bg-blue-500\/20  { background: rgba(45,62,80,.15) !important; }
+        #mainContent .bg-red-500\/20   { background: rgba(239,68,68,.15) !important; }
+
+        /* Score breakdown section */
+        #mainContent .from-indigo-50.to-purple-50 {
+            background: #FFF8F0 !important;
+            border-color: rgba(247,148,29,.2) !important;
+        }
+        #mainContent .text-indigo-600.fas,
+        #mainContent h4 .text-indigo-600 { color: var(--gm-orange) !important; }
+        #mainContent .text-indigo-600 { color: var(--gm-navy) !important; }
+        #mainContent .bg-indigo-600.h-2 { background: var(--gm-orange) !important; }
+        #mainContent .border-indigo-100 { border-color: rgba(247,148,29,.2) !important; }
+        #mainContent .text-blue-600 { color: var(--gm-navy) !important; }
+        #mainContent .bg-blue-600.h-2 { background: var(--gm-navy) !important; }
+        #mainContent .border-blue-100 { border-color: rgba(45,62,80,.15) !important; }
+        #mainContent .text-indigo-600.font-bold { color: var(--gm-orange) !important; }
+
+        /* Q badge */
+        #mainContent .text-indigo-600.bg-indigo-50 {
+            color: var(--gm-orange-d) !important;
+            background: #FFF3E0 !important;
+        }
+
+        /* Export / New session buttons */
+        #mainContent .bg-indigo-600.text-white {
+            background: var(--gm-orange) !important;
+            border-radius: 12px !important;
+            font-weight: 700 !important;
+            box-shadow: 0 4px 14px rgba(247,148,29,.30) !important;
+        }
+        #mainContent .bg-indigo-600.text-white:hover,
+        #mainContent .hover\:bg-indigo-700:hover {
+            background: var(--gm-orange-d) !important;
+        }
+        #mainContent button.bg-white.border-slate-300 {
+            border: 2px solid var(--gm-border) !important;
+            border-radius: 12px !important;
+            font-weight: 700 !important;
+            color: var(--gm-navy) !important;
+        }
+        #mainContent button.bg-white.border-slate-300:hover {
+            background: var(--gm-bg) !important;
+        }
+
+        /* ═══════════════════════════════════════════════════
+           FOOTER
+        ═══════════════════════════════════════════════════ */
+        .gm-footer {
+            background: #fff;
+            border-top: 1px solid var(--gm-border);
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--gm-light);
+            flex-shrink: 0;
+        }
+        .footer-feat { display: flex; align-items: center; gap: 16px; }
+        .footer-feat span { display: flex; align-items: center; gap: 6px; color: var(--gm-muted); font-weight: 500; }
+        .footer-feat i { color: var(--gm-orange); }
+        .footer-feat i.g { color: #22c55e; }
+        .gm-footer a { color: var(--gm-orange); text-decoration: none; }
+        .gm-footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 600px) {
+            .gm-nav-inner { padding: 0 16px; }
+            .gm-brand img { height: 40px; }
+            .live-badge { display: none; }
+            #mainContent { padding: 20px 12px 48px; }
+            .gm-footer { flex-direction: column; gap: 6px; text-align: center; }
+            .footer-feat { justify-content: center; flex-wrap: wrap; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── White Navbar ────────────────────────────────────── -->
+<nav class="gm-nav">
+    <div class="gm-nav-inner">
+        <div class="gm-brand">
+            <img src="{{ url_for('static', filename='images/logo.png') }}"
+                 alt="Gradient M IT Consulting & Services">
+            <div class="gm-brand-div"></div>
+            <div class="gm-brand-text">
+                <div class="pn">Voice Interview</div>
+                <div class="ps">AI-Powered Interview Platform</div>
+            </div>
+        </div>
+        <div class="nav-acts">
+            <div class="live-badge">
+                <div class="live-dot"></div>
+                Session Active
+            </div>
+            <a href="#" id="dashboardBtn" class="nav-btn nav-btn-ghost" onclick="goToDashboard(event)">
+                <i class="fas fa-arrow-left"></i> Dashboard
+            </a>
+            <a href="/logout" class="nav-btn nav-btn-logout">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- ── Root (app.js uses #root and #mainContent) ─────── -->
+<div id="root">
+    <main id="mainContent"></main>
+</div>
+
+<!-- ── Footer ─────────────────────────────────────────── -->
+<footer class="gm-footer">
+    <div class="footer-feat">
+        <span><i class="fas fa-shield-halved g"></i> Secure Enterprise Hiring</span>
+        <span><i class="fas fa-brain"></i> Azure OpenAI Powered</span>
+        <span><i class="fas fa-bolt g"></i> Real-time Evaluation</span>
+    </div>
+    <span>© 2026 Gradient M IT Consulting &amp; Services. All Rights Reserved.
+        &nbsp;·&nbsp; <a href="#">Privacy Policy</a>
+    </span>
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script>
+        async function goToDashboard(e) {
+            e.preventDefault();
+            try {
+                const res  = await fetch('/api/current-user');
+                const data = await res.json();
+                if (data.role === 'hr') {
+                    window.location.href = '/hr/dashboard';
+                } else if (data.role === 'admin') {
+                    window.location.href = '/admin/dashboard';
+                } else {
+                    window.location.href = '/login';
+                }
+            } catch(err) {
+                window.location.href = '/login';
+            }
+        }
+    </script>
+</body>
+</html>

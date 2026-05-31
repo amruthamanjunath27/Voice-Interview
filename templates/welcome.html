@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gradient M — AI Voice Interview Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;min-height:100vh;display:flex;flex-direction:column;background:#fff}
+
+    /* white topbar — logo perfectly visible */
+    .topbar{background:#fff;border-bottom:2px solid #E8ECF0;padding:0 48px;height:74px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+    .topbar img{height:54px;width:auto;object-fit:contain}
+    .status{display:flex;align-items:center;gap:8px;background:#F4F6F9;border:1.5px solid #E8ECF0;border-radius:999px;padding:8px 18px;font-size:13px;font-weight:600;color:#64748B}
+    .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.4)}50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}
+
+    /* hero split */
+    .hero{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 74px)}
+
+    /* left */
+    .left{display:flex;flex-direction:column;justify-content:center;padding:64px 64px 64px 72px;background:#fff}
+    .tag{display:inline-flex;align-items:center;gap:8px;background:#FFF3E0;border:1.5px solid rgba(247,148,29,.3);border-radius:999px;padding:7px 18px;margin-bottom:28px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#E07B0A;width:fit-content}
+    h1{font-size:clamp(2.4rem,4vw,3.6rem);font-weight:900;color:#1a2738;line-height:1.08;margin-bottom:20px}
+    h1 .org{color:#F7941D}
+    .desc{font-size:16px;color:#64748B;line-height:1.8;max-width:420px;margin-bottom:44px}
+    .feats{display:flex;flex-direction:column;gap:14px;margin-bottom:48px}
+    .feat{display:flex;align-items:center;gap:12px}
+    .feat-ic{width:36px;height:36px;border-radius:10px;background:#FFF3E0;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;color:#F7941D}
+    .feat-t{font-size:14px;color:#475569;font-weight:500}
+    .cta{display:flex;gap:14px;flex-wrap:wrap}
+    .btn-admin{display:inline-flex;align-items:center;gap:10px;background:#2D3E50;color:#fff;padding:14px 28px;border-radius:14px;font-size:15px;font-weight:700;text-decoration:none;transition:all .2s;box-shadow:0 4px 16px rgba(45,62,80,.3)}
+    .btn-admin:hover{background:#1C2B3A;transform:translateY(-2px);box-shadow:0 8px 24px rgba(45,62,80,.4)}
+    .btn-hr{display:inline-flex;align-items:center;gap:10px;background:#F7941D;color:#fff;padding:14px 28px;border-radius:14px;font-size:15px;font-weight:700;text-decoration:none;transition:all .2s;box-shadow:0 4px 16px rgba(247,148,29,.35)}
+    .btn-hr:hover{background:#E07B0A;transform:translateY(-2px);box-shadow:0 8px 24px rgba(247,148,29,.45)}
+    .btn-arrow{font-size:12px;transition:transform .2s}
+    .btn-admin:hover .btn-arrow,.btn-hr:hover .btn-arrow{transform:translateX(4px)}
+
+    /* right */
+    .right{background:linear-gradient(155deg,#1C2B3A 0%,#2D3E50 40%,#1a2030 75%,#2a1800 100%);display:flex;align-items:center;justify-content:center;padding:64px 48px;position:relative;overflow:hidden}
+    .right::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 15%,rgba(247,148,29,.2) 0%,transparent 50%),radial-gradient(ellipse at 15% 85%,rgba(247,148,29,.1) 0%,transparent 45%)}
+    .right-grid{position:absolute;inset:0;opacity:.04;background-image:linear-gradient(rgba(255,255,255,.8) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.8) 1px,transparent 1px);background-size:48px 48px}
+    .right-inner{position:relative;z-index:1;max-width:380px;width:100%}
+    .right h2{font-size:24px;font-weight:900;color:#fff;margin-bottom:8px;text-align:center}
+    .right h2 .org{color:#F7941D}
+    .right .rdesc{font-size:14px;color:rgba(255,255,255,.5);text-align:center;margin-bottom:32px;line-height:1.6}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+    .stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px;text-align:center}
+    .stat-n{font-size:28px;font-weight:900;color:#F7941D;line-height:1}
+    .stat-l{font-size:11px;color:rgba(255,255,255,.5);margin-top:5px;font-weight:500}
+    .steps{display:flex;flex-direction:column;gap:10px}
+    .step{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:13px;padding:13px 16px}
+    .step-n{width:30px;height:30px;border-radius:8px;background:#F7941D;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .step-t{font-size:13px;color:rgba(255,255,255,.8);font-weight:500}
+
+    footer{background:#fff;border-top:2px solid #E8ECF0;padding:14px 48px;display:flex;justify-content:space-between;font-size:12px;color:#94A3B8}
+    footer a{color:#F7941D;text-decoration:none}
+    footer a:hover{text-decoration:underline}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    .fu{opacity:0;animation:fadeUp .6s ease both}
+
+    @media(max-width:900px){.hero{grid-template-columns:1fr}.right{display:none}.left{padding:40px 28px}.topbar{padding:0 20px}.topbar img{height:44px}footer{padding:14px 20px;flex-direction:column;gap:4px;text-align:center}}
+  </style>
+</head>
+<body>
+<div class="topbar">
+  <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Gradient M IT Consulting & Services">
+  <div class="status"><div class="dot"></div> Platform is live</div>
+</div>
+
+<div class="hero">
+  <div class="left">
+    <div class="tag fu" style="animation-delay:.05s"><i class="fas fa-microphone-lines"></i> AI-Powered Interview Platform</div>
+    <h1 class="fu" style="animation-delay:.12s">Smarter Hiring<br>Starts with<br><span class="org">Voice AI</span></h1>
+    <p class="desc fu" style="animation-delay:.2s">Conduct real-time voice interviews powered by Azure AI — automated evaluation, intelligent scoring, and instant reports, all in one platform.</p>
+    <div class="feats fu" style="animation-delay:.28s">
+      <div class="feat"><div class="feat-ic"><i class="fas fa-microphone"></i></div><span class="feat-t">Real-time voice recognition &amp; transcription</span></div>
+      <div class="feat"><div class="feat-ic"><i class="fas fa-brain"></i></div><span class="feat-t">Azure OpenAI-powered answer evaluation</span></div>
+      <div class="feat"><div class="feat-ic"><i class="fas fa-chart-bar"></i></div><span class="feat-t">Configurable scoring framework &amp; instant reports</span></div>
+      <div class="feat"><div class="feat-ic"><i class="fas fa-shield-halved"></i></div><span class="feat-t">Enterprise-grade security &amp; Azure storage</span></div>
+    </div>
+    <div class="cta fu" style="animation-delay:.36s">
+      <a href="/login?role=admin" class="btn-admin"><i class="fas fa-user-shield"></i> Admin Login <i class="fas fa-arrow-right btn-arrow"></i></a>
+      <a href="/login?role=hr" class="btn-hr"><i class="fas fa-user-tie"></i> HR Login <i class="fas fa-arrow-right btn-arrow"></i></a>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="right-grid"></div>
+    <div class="right-inner">
+      <h2>Why <span class="org">Gradient M</span><br>Voice Interview?</h2>
+      <p class="rdesc">One platform for the entire interview lifecycle — from question generation to hire recommendation.</p>
+      <div class="stats">
+        <div class="stat"><div class="stat-n">8</div><div class="stat-l">Questions / interview</div></div>
+        <div class="stat"><div class="stat-n">AI</div><div class="stat-l">Evaluated &amp; scored</div></div>
+        <div class="stat"><div class="stat-n">5</div><div class="stat-l">Scoring parameters</div></div>
+        <div class="stat"><div class="stat-n">PDF</div><div class="stat-l">Instant report</div></div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-n">1</div><div class="step-t">HR sets up candidate &amp; job description</div></div>
+        <div class="step"><div class="step-n">2</div><div class="step-t">AI asks tailored questions via voice</div></div>
+        <div class="step"><div class="step-n">3</div><div class="step-t">Answers evaluated &amp; scored in real-time</div></div>
+        <div class="step"><div class="step-n">4</div><div class="step-t">Full report: HIRE / CONSIDER / REJECT</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 Gradient M IT Consulting &amp; Services. All Rights Reserved.</span>
+  <span><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms of Use</a></span>
+</footer>
+</body>
+</html>

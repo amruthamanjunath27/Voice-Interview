@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Interviews — Gradient M</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+
+:root{
+  --orange:#F7941D;--orange-d:#E07B0A;
+  --navy:#2D3E50;--navy-d:#1C2B3A;
+  --bg:#F4F6F9;--surface:#fff;
+  --border:#E8ECF0;--text:#1a2738;
+  --muted:#64748B;--light:#94A3B8;
+  --r:14px;--r-lg:20px;
+  --sh:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.05);
+  --sh-md:0 4px 20px rgba(0,0,0,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* ── NAVBAR ── */
+.gm-nav{background:#fff;border-bottom:2px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.gm-nav-inner{max-width:1400px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gm-brand{display:flex;align-items:center;gap:0;flex-shrink:0}
+.gm-brand img{height:50px;width:auto;object-fit:contain}
+.gm-brand-div{width:2px;height:32px;background:var(--border);margin:0 14px}
+.gm-brand-text .page-name{font-size:15px;font-weight:700;color:var(--navy);line-height:1}
+.gm-brand-text .page-sub{font-size:11px;color:var(--light);margin-top:3px}
+.gm-nav-links{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.gm-nl{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;transition:all .15s;white-space:nowrap}
+.gm-nl:hover{background:var(--bg);color:var(--navy)}
+.gm-nl.active{background:#FFF3E0;color:var(--orange);font-weight:600}
+.gm-btn-n{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;transition:all .15s;white-space:nowrap;border:none;cursor:pointer}
+.gm-btn-orange{background:var(--orange);color:#fff;box-shadow:0 3px 10px rgba(247,148,29,.28)}.gm-btn-orange:hover{background:var(--orange-d)}
+.gm-btn-logout{background:#FFF1F0;color:#DC2626;border:1.5px solid #FFCDD2}.gm-btn-logout:hover{background:#FEE2E2}
+
+/* ── PAGE WRAPPERS ── */
+.gm-page{max-width:1400px;margin:0 auto;padding:28px 24px 56px}
+.gm-page-sm{max-width:900px;margin:0 auto;padding:28px 24px 56px}
+
+/* ── CARDS ── */
+.gm-card{background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh);border:1px solid var(--border)}
+.gm-card-pad{padding:24px}
+
+/* ── SECTION HEADER ── */
+.gm-sh{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.gm-sh-icon{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;color:#fff}
+.gm-sh-icon.orange{background:linear-gradient(135deg,var(--orange),var(--orange-d));box-shadow:0 4px 12px rgba(247,148,29,.28)}
+.gm-sh-icon.navy{background:linear-gradient(135deg,var(--navy),var(--navy-d));box-shadow:0 4px 12px rgba(45,62,80,.22)}
+.gm-sh-title{font-size:17px;font-weight:700;color:var(--navy)}
+.gm-sh-sub{font-size:13px;color:var(--light);margin-top:2px}
+
+/* ── STATS ── */
+.gm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.gm-stat{background:#fff;border-radius:var(--r);box-shadow:var(--sh);border:1px solid var(--border);padding:20px 22px;display:flex;align-items:center;gap:16px}
+.gm-stat-ico{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px}
+.gm-stat-num{font-size:30px;font-weight:800;color:var(--navy);line-height:1}
+.gm-stat-lbl{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+
+/* ── BADGES ── */
+.gm-badge{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600}
+.bh{background:#DCFCE7;color:#15803D}.bc{background:#FEF9C3;color:#92400E}.br{background:#FEE2E2;color:#B91C1C}
+.ba{background:#DCFCE7;color:#15803D}.bp{background:#FEF3C7;color:#92400E}.bd{background:#FEE2E2;color:#B91C1C}
+.bb{background:#DBEAFE;color:#1D40AF}.bo{background:#FFF3E0;color:#E07B0A}
+
+/* ── BUTTONS ── */
+.gm-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:10px;font-size:13px;font-weight:600;border:none;cursor:pointer;transition:all .15s;text-decoration:none}
+.gm-btn-lg{padding:12px 22px;font-size:14px}
+.gm-primary{background:var(--orange);color:#fff;box-shadow:0 3px 10px rgba(247,148,29,.28)}.gm-primary:hover{background:var(--orange-d);transform:translateY(-1px)}
+.gm-secondary{background:var(--navy);color:#fff;box-shadow:0 3px 10px rgba(45,62,80,.20)}.gm-secondary:hover{background:var(--navy-d);transform:translateY(-1px)}
+.gm-danger{background:#FEE2E2;color:#DC2626;border:1px solid #FECACA}.gm-danger:hover{background:#FECACA}
+.gm-success{background:#DCFCE7;color:#15803D;border:1px solid #BBF7D0}.gm-success:hover{background:#BBF7D0}
+.gm-ghost{background:transparent;color:var(--muted);border:1.5px solid var(--border)}.gm-ghost:hover{background:var(--bg);color:var(--navy)}
+
+/* ── INPUTS ── */
+.gm-input{width:100%;padding:11px 14px;border:2px solid var(--border);border-radius:12px;font-size:14px;color:var(--text);background:#FAFBFC;outline:none;transition:all .2s}
+.gm-input:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 4px rgba(247,148,29,.10)}
+.gm-input::placeholder{color:#C4C9D4}
+.gm-select{width:100%;padding:11px 14px;border:2px solid var(--border);border-radius:12px;font-size:14px;color:var(--text);background:#FAFBFC;outline:none;transition:all .2s;cursor:pointer}
+.gm-select:focus{border-color:var(--orange);background:#fff}
+.gm-textarea{width:100%;padding:11px 14px;border:2px solid var(--border);border-radius:12px;font-size:14px;color:var(--text);background:#FAFBFC;outline:none;transition:all .2s;resize:vertical;min-height:90px}
+.gm-textarea:focus{border-color:var(--orange);background:#fff}
+.gm-label{display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:7px}
+.gm-field{margin-bottom:18px}
+
+/* ── TABLE ── */
+.gm-table-wrap{overflow-x:auto}
+.gm-table{width:100%;border-collapse:collapse}
+.gm-table thead th{padding:12px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);background:#F8FAFC;border-bottom:2px solid var(--border)}
+.gm-table tbody tr{border-bottom:1px solid #F4F6F9;transition:background .15s}
+.gm-table tbody tr:hover{background:#FFFBF5}
+.gm-table tbody td{padding:13px 16px;font-size:14px;color:#334155;vertical-align:middle}
+
+/* ── ALERTS ── */
+.gm-alert{display:none;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:500}
+.gm-ok{background:#F0FFF4;border:1.5px solid #C6F6D5;color:#15803D}
+.gm-warn{background:#FFFBEB;border:1.5px solid #FDE68A;color:#92400E}
+.gm-err{background:#FFF5F5;border:1.5px solid #FED7D7;color:#C53030}
+
+/* ── MODAL ── */
+.gm-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(3px);z-index:999;align-items:center;justify-content:center;padding:16px}
+.gm-modal-overlay.open{display:flex}
+.gm-modal{background:#fff;border-radius:22px;box-shadow:0 25px 60px rgba(0,0,0,.2);width:100%;max-width:680px;max-height:90vh;overflow-y:auto}
+.gm-modal-hd{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.gm-modal-title{font-size:18px;font-weight:700;color:var(--navy)}
+.gm-modal-close{width:32px;height:32px;border-radius:8px;border:none;background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;transition:all .15s}
+.gm-modal-close:hover{background:var(--border);color:var(--navy)}
+.gm-modal-body{padding:24px}
+
+/* ── TOAST ── */
+.gm-toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;z-index:9999;opacity:0;pointer-events:none;transition:all .3s;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.gm-toast.show{opacity:1}
+.gm-toast.ok{background:#DCFCE7;color:#15803D}
+.gm-toast.er{background:#FEE2E2;color:#B91C1C}
+.gm-toast.wa{background:#FEF9C3;color:#92400E}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){.gm-stats{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.gm-stats{grid-template-columns:1fr}.gm-nav-links{gap:2px}.gm-nl{padding:7px 9px;font-size:12px}}
+
+
+  </style>
+</head>
+<body>
+<nav class="gm-nav">
+  <div class="gm-nav-inner">
+    <div class="gm-brand">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Gradient M">
+      <div class="gm-brand-div"></div>
+      <div class="gm-brand-text">
+        <div class="page-name">My Interviews</div>
+        <div class="page-sub">Your conducted interviews</div>
+      </div>
+    </div>
+    <div class="gm-nav-links"><a href="/hr/dashboard" class="gm-nl active"><i class="fas fa-chart-bar"></i>My Interviews</a>
+<a href="/interview" class="gm-btn-n gm-btn-orange"><i class="fas fa-microphone"></i>Interview</a>
+<a href="/logout" class="gm-btn-n gm-btn-logout"><i class="fas fa-sign-out-alt"></i>Logout</a></div>
+  </div>
+</nav>
+<div id="gmToast" class="gm-toast"></div>
+
+<div class="gm-page">
+  <div class="gm-stats">
+    <div class="gm-stat"><div class="gm-stat-ico" style="background:#EEF2FF"><i class="fas fa-users" style="color:#4F46E5"></i></div><div><div class="gm-stat-num" id="totalInterviews">0</div><div class="gm-stat-lbl">My Interviews</div></div></div>
+    <div class="gm-stat"><div class="gm-stat-ico" style="background:#DCFCE7"><i class="fas fa-check-circle" style="color:#15803D"></i></div><div><div class="gm-stat-num" id="hireCount" style="color:#15803D">0</div><div class="gm-stat-lbl">Hire</div></div></div>
+    <div class="gm-stat"><div class="gm-stat-ico" style="background:#FEF9C3"><i class="fas fa-clock" style="color:#92400E"></i></div><div><div class="gm-stat-num" id="considerCount" style="color:#92400E">0</div><div class="gm-stat-lbl">Consider</div></div></div>
+    <div class="gm-stat"><div class="gm-stat-ico" style="background:#FEE2E2"><i class="fas fa-times-circle" style="color:#B91C1C"></i></div><div><div class="gm-stat-num" id="rejectCount" style="color:#B91C1C">0</div><div class="gm-stat-lbl">Reject</div></div></div>
+  </div>
+
+  <div class="gm-card gm-card-pad" style="margin-bottom:20px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div><label class="gm-label">Search Candidate</label><input type="text" id="searchInput" class="gm-input" placeholder="Search by name..." oninput="debounced_render()"></div>
+      <div><label class="gm-label">Filter by Status</label>
+        <select id="statusFilter" class="gm-select" onchange="renderCandidates()">
+          <option value="">All Status</option><option value="HIRE">Hire</option><option value="CONSIDER">Consider</option><option value="REJECT">Reject</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="gm-card">
+    <div class="gm-table-wrap">
+      <table class="gm-table">
+        <thead><tr><th>Candidate</th><th>JD Title</th><th>Score</th><th>Recommendation</th><th>Date</th><th>Actions</th></tr></thead>
+        <tbody id="candidatesTable"></tbody>
+      </table>
+    </div>
+    <div id="loadingState" style="text-align:center;padding:60px 20px;color:#94A3B8"><i class="fas fa-spinner fa-spin" style="font-size:28px;margin-bottom:12px;display:block"></i>Loading interviews...</div>
+    <div id="emptyState" style="display:none;text-align:center;padding:60px 20px;color:#94A3B8"><i class="fas fa-inbox" style="font-size:28px;margin-bottom:12px;display:block"></i>No interviews found</div>
+  </div>
+</div>
+
+<div id="reportModal" class="gm-modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="gm-modal" style="max-width:760px">
+    <div class="gm-modal-hd"><span class="gm-modal-title">Interview Report</span><div style="display:flex;gap:8px;align-items:center"><button id="downloadPdfBtn" onclick="downloadReportPDF()" class="gm-btn gm-secondary" style="gap:6px;padding:8px 14px;font-size:13px"><i class="fas fa-download"></i> Download PDF</button><button class="gm-modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button></div></div>
+    <div class="gm-modal-body" id="reportContent"></div>
+  </div>
+</div>
+
+<script>
+let allCandidates=[];
+
+// fmtDate: formats an ISO timestamp string into a readable Indian locale datetime.
+// Python's datetime.now().isoformat() stores naive strings (no 'Z'). We append 'Z'
+// so the browser always interprets them as UTC and converts to the local timezone
+// (IST for users in India), giving correct display times.
+function fmtDate(ts){
+  if(!ts) return 'N/A';
+  const raw = ts.endsWith('Z')||ts.includes('+') ? ts : ts+'Z';
+  const d = new Date(raw);
+  if(isNaN(d.getTime())) return ts;
+  return d.toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true});
+}
+
+// Robust sort key: NaN timestamps go to the bottom instead of causing random order.
+function tsKey(ts){ const t=ts?new Date(ts.endsWith('Z')||ts.includes('+')?ts:ts+'Z').getTime():0; return isNaN(t)?0:t; }
+
+async function loadCandidates(){
+  try{
+    const r=await fetch('/api/admin/candidates');
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    document.getElementById('loadingState').style.display='none';
+    allCandidates=d.candidates||[];
+    document.getElementById('totalInterviews').textContent=allCandidates.length;
+    document.getElementById('hireCount').textContent=allCandidates.filter(c=>c.recommendation==='HIRE').length;
+    document.getElementById('considerCount').textContent=allCandidates.filter(c=>c.recommendation==='CONSIDER').length;
+    document.getElementById('rejectCount').textContent=allCandidates.filter(c=>c.recommendation==='REJECT').length;
+    renderCandidates();
+  }catch(e){document.getElementById('loadingState').innerHTML='<i class="fas fa-exclamation-circle" style="font-size:28px;margin-bottom:12px;display:block;color:#F7941D"></i>'+e.message;}
+}
+function renderCandidates(){
+  const search=document.getElementById('searchInput').value.toLowerCase();
+  const status=document.getElementById('statusFilter').value;
+  let list=allCandidates.filter(c=>c.candidate_name.toLowerCase().includes(search)&&(!status||c.recommendation===status));
+  list.sort((a,b)=>tsKey(b.timestamp)-tsKey(a.timestamp));
+  const tbody=document.getElementById('candidatesTable');
+  const empty=document.getElementById('emptyState');
+  if(!list.length){tbody.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  const bmap={'HIRE':'bh','CONSIDER':'bc','REJECT':'br'};
+  tbody.innerHTML=list.map(c=>{
+    const sc=c.final_score>=80?'#15803D':c.final_score>=60?'#92400E':'#B91C1C';
+    return `<tr>
+      <td><div style="display:flex;align-items:center;gap:10px"><div style="width:36px;height:36px;border-radius:50%;background:#EEF2FF;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fas fa-user" style="color:#4F46E5;font-size:13px"></i></div><span style="font-weight:600">${c.candidate_name}</span></div></td>
+      <td style="color:#64748B">${c.jd_title}</td>
+      <td><span style="font-size:22px;font-weight:800;color:${sc}">${(c.final_score||0).toFixed(1)}</span><span style="color:#94A3B8;font-size:12px">/100</span></td>
+      <td><span class="gm-badge ${bmap[c.recommendation]||'bb'}">${c.recommendation||'N/A'}</span></td>
+      <td style="color:#94A3B8;font-size:13px">${fmtDate(c.timestamp)}</td>
+      <td><button onclick="viewReport('${c.session_id}')" class="gm-btn gm-primary"><i class="fas fa-eye"></i>View</button></td>
+    </tr>`;
+  }).join('');
+}
+let _activeReport = null;
+async function viewReport(sid){
+  try{
+    const r=await fetch('/api/interview-report/'+sid);
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    _activeReport=d.report;
+    const rp=d.report;
+    const rep=rp.report||{};
+    const rel=rep.relevanceScore||{};
+    const rec=rel.recommendation||{};
+    const breakdown=rel.breakdown||{};
+    const rb={'HIRE':'bh','CONSIDER':'bc','REJECT':'br'};
+    const recBorderColor={'HIRE':'#15803D','CONSIDER':'#92400E','REJECT':'#B91C1C'};
+    const cat=rec.category||'N/A';
+
+    // Answered vs skipped counts
+    const history=rp.history||[];
+    const answered=history.filter(t=>t.answer&&t.answer!=='Skipped by candidate'&&t.answer!=='No answer provided').length;
+    const skipped=history.length-answered;
+
+    document.getElementById('reportContent').innerHTML=`
+      <!-- ── Candidate Details Grid ── -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px">
+        <div style="background:#F4F6F9;border-radius:12px;padding:14px;border-left:3px solid #F7941D">
+          <div style="font-size:10px;color:#94A3B8;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px">Candidate</div>
+          <div style="font-weight:800;font-size:15px;color:#1a2738">${rp.candidate_name||'N/A'}</div>
+        </div>
+        <div style="background:#F4F6F9;border-radius:12px;padding:14px;border-left:3px solid #F7941D">
+          <div style="font-size:10px;color:#94A3B8;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px">Job Role</div>
+          <div style="font-weight:700;font-size:14px;color:#1a2738">${rp.jd_title||'N/A'}</div>
+        </div>
+        <div style="background:#F4F6F9;border-radius:12px;padding:14px;border-left:3px solid #F7941D">
+          <div style="font-size:10px;color:#94A3B8;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px">Experience</div>
+          <div style="font-weight:700;font-size:14px;color:#1a2738">${rp.years!==undefined&&rp.years!==''?rp.years+' year'+(rp.years==1?'':'s'):'N/A'}</div>
+        </div>
+        <div style="background:#F4F6F9;border-radius:12px;padding:14px;border-left:3px solid #F7941D">
+          <div style="font-size:10px;color:#94A3B8;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px">Date</div>
+          <div style="font-weight:700;font-size:13px;color:#1a2738">${fmtDate(rp.timestamp)}</div>
+        </div>
+      </div>
+
+      <!-- ── Interview Meta ── -->
+      <div style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap">
+        <span style="background:#EEF2FF;color:#4F46E5;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600"><i class="fas fa-check-circle" style="margin-right:4px"></i>${answered} answered</span>
+        ${skipped>0?`<span style="background:#FEF3C7;color:#92400E;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600"><i class="fas fa-forward" style="margin-right:4px"></i>${skipped} skipped</span>`:''}
+      </div>
+
+      <!-- ── Summary ── -->
+      <div style="margin-bottom:18px">
+        <div style="font-weight:700;color:#1a2738;font-size:14px;margin-bottom:8px">Summary</div>
+        <p style="font-size:14px;color:#475569;line-height:1.75;background:#F8FAFC;border-radius:12px;padding:14px;border:1px solid #E8ECF0">${rep.summary||'N/A'}</p>
+      </div>
+
+      <!-- ── Strengths & Weaknesses ── -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px">
+        <div style="background:#F0FFF4;border:1.5px solid #BBF7D0;border-radius:14px;padding:16px">
+          <div style="font-weight:700;color:#15803D;margin-bottom:10px;font-size:13px;display:flex;align-items:center;gap:6px">
+            <i class="fas fa-check-circle"></i> Strengths
+          </div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:7px">
+            ${(rep.strengths||[]).map(s=>`
+              <li style="display:flex;gap:8px;align-items:flex-start">
+                <i class="fas fa-check" style="color:#15803D;margin-top:3px;flex-shrink:0;font-size:11px"></i>
+                <span style="font-size:13px;color:#1a2738;line-height:1.5">${s}</span>
+              </li>`).join('')}
+          </ul>
+        </div>
+        <div style="background:#FFF5F5;border:1.5px solid #FECACA;border-radius:14px;padding:16px">
+          <div style="font-weight:700;color:#B91C1C;margin-bottom:10px;font-size:13px;display:flex;align-items:center;gap:6px">
+            <i class="fas fa-times-circle"></i> Areas for Improvement
+          </div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:7px">
+            ${(rep.weaknesses||[]).map(w=>`
+              <li style="display:flex;gap:8px;align-items:flex-start">
+                <i class="fas fa-times" style="color:#B91C1C;margin-top:3px;flex-shrink:0;font-size:11px"></i>
+                <span style="font-size:13px;color:#1a2738;line-height:1.5">${w}</span>
+              </li>`).join('')}
+          </ul>
+        </div>
+      </div>
+
+      <!-- ── Score Breakdown bar ── -->
+      <div style="background:#F8FAFC;border:1px solid #E8ECF0;border-radius:14px;padding:14px;margin-bottom:18px">
+        <div style="font-weight:700;color:#1a2738;font-size:13px;margin-bottom:12px"><i class="fas fa-chart-bar" style="color:#F7941D;margin-right:6px"></i>Score Breakdown</div>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          ${[
+            {label:'Interview Performance',weight:'50%',val:breakdown.interviewPerformance||0,color:'#F7941D'},
+            {label:'JD Match',weight:'30%',val:breakdown.jdMatch||0,color:'#4F46E5'},
+            {label:'Skill Gap Score',weight:'20%',val:breakdown.skillGap||0,color:'#15803D'},
+          ].map(m=>`
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:150px;font-size:12px;color:#64748B;flex-shrink:0">${m.label} <span style="color:#94A3B8">(${m.weight})</span></div>
+              <div style="flex:1;background:#E8ECF0;border-radius:999px;height:7px">
+                <div style="width:${Math.min(m.val,100)}%;background:${m.color};height:7px;border-radius:999px;transition:width .4s"></div>
+              </div>
+              <div style="width:36px;text-align:right;font-size:12px;font-weight:700;color:${m.color}">${Number(m.val).toFixed(1)}</div>
+            </div>`).join('')}
+        </div>
+        <div style="font-size:11px;color:#94A3B8;margin-top:8px">Formula: (Interview × 0.5) + (JD Match × 0.3) + (Skill Gap × 0.2) = ${rel.total||0}/100</div>
+      </div>
+
+      <!-- ── Final Score & Recommendation card ── -->
+      <div style="background:linear-gradient(135deg,#2D3E50,#1C2B3A);border-radius:16px;padding:22px;display:flex;align-items:flex-start;gap:22px">
+        <div style="text-align:center;flex-shrink:0;background:rgba(247,148,29,.15);border-radius:14px;padding:14px 20px">
+          <div style="font-size:54px;font-weight:900;color:#F7941D;line-height:1">${Number(rel.total||0).toFixed(0)}</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:3px">/ 100</div>
+        </div>
+        <div style="flex:1">
+          <div style="margin-bottom:10px">
+            <span class="gm-badge ${rb[cat]||'bb'}" style="font-size:13px;padding:6px 16px">${cat}</span>
+            <span style="font-size:12px;color:rgba(255,255,255,.4);margin-left:8px">${rec.confidence||'Medium'} Confidence</span>
+          </div>
+          <p style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.7">${rec.reasoning||''}</p>
+          <div style="margin-top:10px;font-size:11px;color:rgba(255,255,255,.3)">
+            Thresholds — HIRE ≥ ${rec.thresholds?.HIRE||80} &nbsp;·&nbsp; CONSIDER ≥ ${rec.thresholds?.CONSIDER||60}
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Q&A Transcript ── -->
+      ${history.length ? `
+      <div style="margin-top:24px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+          <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#F7941D,#E07B0A);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <i class="fas fa-comments" style="color:#fff;font-size:15px"></i>
+          </div>
+          <div>
+            <div style="font-weight:700;color:#1a2738;font-size:15px">Interview Transcript</div>
+            <div style="font-size:12px;color:#94A3B8;margin-top:1px">${history.length} question${history.length!==1?'s':''} &nbsp;·&nbsp; ${answered} answered &nbsp;·&nbsp; ${skipped} skipped</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          ${history.map((turn,i)=>{
+            const sc=Number(turn.evaluation?.score||0);
+            const skippedQ=turn.evaluation?.skipped||turn.answer==='Skipped by candidate'||turn.answer==='No answer provided';
+            const scoreColor=skippedQ?'#94A3B8':sc>=7?'#15803D':sc>=5?'#92400E':'#B91C1C';
+            const scoreBg=skippedQ?'#F1F5F9':sc>=7?'#DCFCE7':sc>=5?'#FEF9C3':'#FEE2E2';
+            const params=turn.evaluation?.scoreBreakdown?.parameters||{};
+            const paramLabels={technical_accuracy:'Technical',communication:'Communication',jd_relevance:'JD Relevance',problem_solving:'Problem Solving',confidence:'Confidence'};
+            const hasParams=Object.keys(params).length>0&&!skippedQ;
+            return `
+            <div style="border:1.5px solid #E8ECF0;border-radius:14px;overflow:hidden;background:#fff">
+              <!-- Question header -->
+              <div style="background:#F4F6F9;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #E8ECF0">
+                <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                  <span style="background:#F7941D;color:#fff;border-radius:8px;padding:3px 10px;font-size:11px;font-weight:800;flex-shrink:0">Q${i+1}</span>
+                  <span style="font-weight:600;font-size:13px;color:#1a2738;line-height:1.4">${turn.question}</span>
+                </div>
+                <div style="flex-shrink:0;background:${scoreBg};color:${scoreColor};border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;white-space:nowrap">
+                  ${skippedQ?'Skipped':sc.toFixed(1)+'/10'}
+                </div>
+              </div>
+              <!-- Candidate answer -->
+              <div style="padding:14px 16px;border-bottom:${(turn.evaluation?.feedback||hasParams)?'1px solid #F1F5F9':'none'}">
+                <div style="font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px">
+                  <i class="fas fa-user" style="margin-right:4px"></i>Candidate's Response
+                </div>
+                ${skippedQ
+                  ? `<div style="font-style:italic;color:#94A3B8;font-size:13px;background:#F8FAFC;border-radius:8px;padding:10px 12px">— Question was skipped —</div>`
+                  : `<div style="font-size:14px;color:#334155;line-height:1.7;background:#F8FAFC;border-radius:10px;padding:12px 14px;border-left:3px solid #E8ECF0">${turn.answer||'—'}</div>`
+                }
+              </div>
+              <!-- Parameter scores -->
+              ${hasParams ? `
+              <div style="padding:10px 16px;border-bottom:${turn.evaluation?.feedback?'1px solid #F1F5F9':'none'};background:#FAFBFC">
+                <div style="display:flex;flex-wrap:wrap;gap:6px">
+                  ${Object.entries(params).map(([k,v])=>{
+                    const pv=Number(v||0);
+                    const pc=pv>=7?'#15803D':pv>=5?'#92400E':'#B91C1C';
+                    const pb=pv>=7?'#DCFCE7':pv>=5?'#FEF9C3':'#FEE2E2';
+                    return `<span style="background:${pb};color:${pc};border-radius:8px;padding:3px 10px;font-size:11px;font-weight:600">${paramLabels[k]||k}: ${pv}/10</span>`;
+                  }).join('')}
+                </div>
+              </div>` : ''}
+              <!-- AI feedback -->
+              ${turn.evaluation?.feedback&&!skippedQ ? `
+              <div style="padding:10px 16px;background:#FFFBF5">
+                <div style="font-size:11px;font-weight:700;color:#E07B0A;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px">
+                  <i class="fas fa-robot" style="margin-right:4px"></i>AI Feedback
+                </div>
+                <p style="font-size:13px;color:#64748B;line-height:1.6;margin:0">${turn.evaluation.feedback}</p>
+              </div>` : ''}
+            </div>`;
+          }).join('')}
+        </div>
+      </div>` : ''}`;
+
+    document.getElementById('reportModal').classList.add('open');
+  }catch(e){showToast('Error loading report: '+e.message,'er');}
+}
+function downloadReportPDF(){
+  if(!_activeReport){ showToast('No report loaded','er'); return; }
+  const btn=document.getElementById('downloadPdfBtn');
+  if(btn){ btn.disabled=true; btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Generating...'; }
+  try{
+    const rp  = _activeReport;
+    const rep = rp.report||{};
+    const rel = rep.relevanceScore||{};
+    const rec = rel.recommendation||{};
+    generateInterviewPDF({
+      candidateName: rp.candidate_name     || 'N/A',
+      years:         rp.years              || '',
+      jdTitle:       rp.jd_title           || 'N/A',
+      hrName:        rp.hr_name            || 'N/A',
+      total:         rel.total             || 0,
+      category:      rec.category          || 'N/A',
+      confidence:    rec.confidence        || 'Medium',
+      reasoning:     rec.reasoning         || '',
+      thresholds:    rec.thresholds        || {},
+      strengths:     rep.strengths         || [],
+      weaknesses:    rep.weaknesses        || [],
+      summary:       rep.summary           || ''
+    });
+  } catch(e){ showToast('PDF failed: '+e.message,'er'); }
+  finally{ if(btn){ btn.disabled=false; btn.innerHTML='<i class="fas fa-download"></i> Download PDF'; } }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SHARED PDF TEMPLATE — used by both live interview download and
+// historical report download from HR / Admin dashboards.
+// Produces a clean single-page A4 report with exactly 6 sections:
+//   1. Candidate Name  2. Years of Experience  3. Job Role
+//   4. Score           5. Key Strengths & Areas for Improvement
+//   6. Interview Summary
+//
+// Accepts a plain data object so it works whether or not appState is live.
+// Special characters like ≥ are replaced with ASCII equivalents to avoid
+// the jsPDF UTF-8 encoding bug that renders them as "e.
+// ─────────────────────────────────────────────────────────────────────────────
+function generateInterviewPDF(data) {
+    // data = {
+    //   candidateName, years, jdTitle, hrName,
+    //   total, category, confidence, reasoning, thresholds,
+    //   strengths[], weaknesses[], summary
+    // }
+    const { jsPDF } = window.jspdf;
+    const pdf  = new jsPDF('p', 'mm', 'a4');
+    const W    = pdf.internal.pageSize.getWidth();   // 210
+    const H    = pdf.internal.pageSize.getHeight();  // 297
+    const M    = 16;
+    const col  = W - M * 2;
+
+    // ── Palette ───────────────────────────────────────────────────────────────
+    const NAVY    = [28, 43, 58];
+    const ORANGE  = [247, 148, 29];
+    const WHITE   = [255, 255, 255];
+    const LIGHT   = [245, 247, 250];
+    const BORDER  = [220, 226, 234];
+    const SLATE   = [90, 108, 128];
+    const INK     = [18, 28, 40];
+    const G_FILL  = [236, 253, 242];
+    const G_TXT   = [16, 75, 40];
+    const G_BRD   = [16, 140, 64];
+    const R_FILL  = [255, 238, 238];
+    const R_TXT   = [120, 20, 20];
+    const R_BRD   = [210, 32, 32];
+
+    const recPalette = {
+        HIRE    : { txt: [15, 110, 50],  bg: [230, 255, 240], brd: [15, 140, 55]  },
+        CONSIDER: { txt: [140, 80, 0],   bg: [255, 249, 225], brd: [200, 130, 0]  },
+        REJECT  : { txt: [160, 20, 20],  bg: [255, 235, 235], brd: [210, 32, 32]  },
+    };
+
+    // ── Helpers ───────────────────────────────────────────────────────────────
+    const F  = (...c) => pdf.setFillColor(...c);
+    const D  = (...c) => pdf.setDrawColor(...c);
+    const C  = (...c) => pdf.setTextColor(...c);
+    const TX = (s, z) => { pdf.setFont('helvetica', s); pdf.setFontSize(z); };
+    const lw = w      => pdf.setLineWidth(w);
+    const rr = (x, y, w, h, r, m) => pdf.roundedRect(x, y, w, h, r, r, m);
+    const safe = v => (v === undefined || v === null || v === '' || v === 'N/A') ? null : String(v);
+
+    // ── Data extraction ───────────────────────────────────────────────────────
+    const candidateName = safe(data.candidateName) || 'N/A';
+    const years         = safe(data.years);
+    const yearsLabel    = years ? years + ' year' + (Number(years) === 1 ? '' : 's') : 'N/A';
+    const jdTitle       = safe(data.jdTitle)       || 'N/A';
+    const hrName        = safe(data.hrName)        || 'N/A';
+    const total         = Number(data.total        || 0);
+    const cat           = safe(data.category)      || 'N/A';
+    const confidence    = safe(data.confidence)    || 'Medium';
+    const reasoning     = safe(data.reasoning)     || '';
+    const thr           = data.thresholds          || {};
+    const strengths     = Array.isArray(data.strengths)  ? data.strengths  : [];
+    const weaknesses    = Array.isArray(data.weaknesses) ? data.weaknesses : [];
+    const summary       = safe(data.summary)       || 'No summary available.';
+    const genDate       = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
+    const pal           = recPalette[cat] || recPalette.REJECT;
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // HEADER
+    // ─────────────────────────────────────────────────────────────────────────
+    F(...NAVY); pdf.rect(0, 0, W, 46, 'F');
+    F(...ORANGE); pdf.rect(0, 0, 4.5, 46, 'F');   // left accent
+    F(...ORANGE); pdf.rect(0, 44.5, W, 1.5, 'F'); // bottom accent line
+
+    TX('bold', 17); C(...WHITE);
+    pdf.text('Interview Evaluation Report', M + 7, 17);
+
+    TX('normal', 7.5); C(175, 192, 210);
+    pdf.text('Gradient M IT Consulting & Services', M + 7, 25);
+    TX('normal', 6.5); C(130, 152, 175);
+    pdf.text('Confidential  |  For Internal Use Only', M + 7, 32);
+
+    TX('normal', 6.5); C(130, 152, 175);
+    pdf.text('Date of Report', W - M, 21, { align: 'right' });
+    TX('bold', 8.5); C(...WHITE);
+    pdf.text(genDate, W - M, 29, { align: 'right' });
+
+    let y = 53;
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // CANDIDATE INFORMATION BANNER
+    // Three info cards: Candidate Name | Years of Experience | Job Role
+    // ─────────────────────────────────────────────────────────────────────────
+    const cardW = (col - 8) / 3;
+    const cards = [
+        { lbl: 'CANDIDATE NAME',       val: candidateName },
+        { lbl: 'YEARS OF EXPERIENCE',  val: yearsLabel    },
+        { lbl: 'JOB ROLE',             val: jdTitle       },
+    ];
+
+    cards.forEach((c, i) => {
+        const cx = M + i * (cardW + 4);
+        F(...LIGHT); D(...BORDER); lw(0.3);
+        rr(cx, y, cardW, 20, 2, 'FD');
+        // Orange top bar
+        F(...ORANGE); pdf.rect(cx, y, cardW, 2.2, 'F');
+        // Label
+        TX('bold', 6); C(...SLATE);
+        pdf.text(c.lbl, cx + 5, y + 8.5);
+        // Value
+        TX('bold', 10); C(...INK);
+        const lines = pdf.splitTextToSize(c.val, cardW - 10);
+        pdf.text(lines[0], cx + 5, y + 16);
+    });
+
+    y += 26;
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // SCORE SECTION
+    // ─────────────────────────────────────────────────────────────────────────
+    // Divider label
+    F(...ORANGE); rr(M, y, 3.5, 3.5, 1, 'F');
+    TX('bold', 7.5); C(...ORANGE);
+    pdf.text('SCORE', M + 8, y + 2.8);
+    D(...BORDER); lw(0.25);
+    pdf.line(M, y + 6, W - M, y + 6);
+    y += 11;
+
+    const scW = 44, scH = 36;
+
+    // Score box (left — dark navy)
+    F(...NAVY); rr(M, y, scW, scH, 3, 'F');
+    TX('bold', 26); C(...ORANGE);
+    pdf.text(total.toFixed(1), M + scW / 2, y + 19, { align: 'center' });
+    TX('normal', 6.5); C(180, 196, 212);
+    pdf.text('out of 100', M + scW / 2, y + 27, { align: 'center' });
+    TX('bold', 5.5); C(140, 158, 178);
+    pdf.text('RELEVANCE SCORE', M + scW / 2, y + 33, { align: 'center' });
+
+    // Recommendation box (right — colour-coded)
+    const rcX = M + scW + 5, rcW = col - scW - 5;
+    F(...pal.bg); D(...pal.brd); lw(0.5);
+    rr(rcX, y, rcW, scH, 3, 'FD');
+    TX('bold', 6); C(...pal.txt);
+    pdf.text('RECOMMENDATION', rcX + 7, y + 9);
+    TX('bold', 19); C(...pal.txt);
+    pdf.text(cat, rcX + 7, y + 24);
+    TX('normal', 7); C(...pal.txt);
+    pdf.text(confidence + ' Confidence', rcX + rcW - 7, y + 24, { align: 'right' });
+    // ASCII >= to avoid jsPDF UTF-8 rendering bug with ≥
+    TX('normal', 6); C(...pal.txt);
+    pdf.text(
+        'HIRE >= ' + (thr.HIRE || 80) + '  |  CONSIDER >= ' + (thr.CONSIDER || 60) + '  |  REJECT < ' + (thr.CONSIDER || 60),
+        rcX + 7, y + 33
+    );
+
+    y += scH + 4;
+
+    y += 3;
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // KEY STRENGTHS & AREAS FOR IMPROVEMENT
+    // ─────────────────────────────────────────────────────────────────────────
+    F(...ORANGE); rr(M, y, 3.5, 3.5, 1, 'F');
+    TX('bold', 7.5); C(...ORANGE);
+    pdf.text('KEY STRENGTHS & AREAS FOR IMPROVEMENT', M + 8, y + 2.8);
+    D(...BORDER); lw(0.25);
+    pdf.line(M, y + 6, W - M, y + 6);
+    y += 11;
+
+    const cW = (col - 6) / 2;
+
+    // Column headers
+    F(...G_FILL); D(...G_BRD); lw(0.4);
+    rr(M, y, cW, 8, 2, 'FD');
+    TX('bold', 7.5); C(...G_TXT);
+    pdf.text('Key Strengths', M + cW / 2, y + 5.5, { align: 'center' });
+
+    F(...R_FILL); D(...R_BRD); lw(0.4);
+    rr(M + cW + 6, y, cW, 8, 2, 'FD');
+    TX('bold', 7.5); C(...R_TXT);
+    pdf.text('Areas for Improvement', M + cW + 6 + cW / 2, y + 5.5, { align: 'center' });
+    y += 11;
+
+    const maxR = Math.max(strengths.length, weaknesses.length);
+    for (let i = 0; i < maxR; i++) {
+        const sT = strengths[i]  ? pdf.splitTextToSize((i + 1) + '. ' + strengths[i],  cW - 10) : [];
+        const wT = weaknesses[i] ? pdf.splitTextToSize((i + 1) + '. ' + weaknesses[i], cW - 10) : [];
+        const rh = Math.max(sT.length, wT.length, 1) * 4.2 + 5;
+
+        if (i % 2 === 0) {
+            F(249, 250, 252); D(...BORDER); lw(0.1);
+            pdf.rect(M, y, col + 6, rh, 'FD');
+        }
+        if (sT.length) { F(...G_BRD); pdf.circle(M + 4, y + rh / 2, 1.2, 'F'); TX('normal', 8); C(...G_TXT); pdf.text(sT, M + 8, y + 4.5); }
+        if (wT.length) { F(...R_BRD); pdf.circle(M + cW + 10, y + rh / 2, 1.2, 'F'); TX('normal', 8); C(...R_TXT); pdf.text(wT, M + cW + 14, y + 4.5); }
+        D(...BORDER); lw(0.2);
+        pdf.line(M + cW + 3, y + 1, M + cW + 3, y + rh - 1);
+        y += rh;
+    }
+
+    y += 6;
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // INTERVIEW SUMMARY
+    // ─────────────────────────────────────────────────────────────────────────
+    F(...ORANGE); rr(M, y, 3.5, 3.5, 1, 'F');
+    TX('bold', 7.5); C(...ORANGE);
+    pdf.text('INTERVIEW SUMMARY', M + 8, y + 2.8);
+    D(...BORDER); lw(0.25);
+    pdf.line(M, y + 6, W - M, y + 6);
+    y += 11;
+
+    const sLines = pdf.splitTextToSize(summary, col - 12);
+    const sH     = sLines.length * 4.6 + 10;
+    F(...LIGHT); D(...BORDER); lw(0.3);
+    rr(M, y, col, sH, 2, 'FD');
+    F(...NAVY); pdf.rect(M, y, 3, sH, 'F');
+    TX('normal', 8.5); C(...INK);
+    pdf.text(sLines, M + 8, y + 7);
+    y += sH;
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // FOOTER
+    // ─────────────────────────────────────────────────────────────────────────
+    F(...ORANGE); pdf.rect(0, H - 13, W, 0.8, 'F');
+    F(...NAVY);   pdf.rect(0, H - 12.2, W, 12.2, 'F');
+    TX('normal', 6.5); C(155, 175, 196);
+    pdf.text('Gradient M IT Consulting & Services  |  Confidential', M, H - 5);
+    C(195, 210, 228);
+    pdf.text('Candidate: ' + candidateName + '  |  ' + genDate, W - M, H - 5, { align: 'right' });
+
+    // ── Save ──────────────────────────────────────────────────────────────────
+    const safeName = candidateName.replace(/[^a-zA-Z0-9]/g, '_');
+    const dateStr  = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).replace(/ /g, '_');
+    pdf.save('Interview_Report_' + safeName + '_' + dateStr + '.pdf');
+}
+function closeModal(){
+  _activeReport=null;
+  document.getElementById('reportModal').classList.remove('open');
+}
+loadCandidates();
+</script>
+<script>
+function showToast(msg, type='ok'){
+  const t=document.getElementById('gmToast');
+  if(!t)return;
+  t.textContent=msg;
+  t.className='gm-toast show '+type;
+  clearTimeout(t._t);
+  t._t=setTimeout(()=>t.className='gm-toast '+type,3500);
+}
+function showAlert(id, msg, type='ok'){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.className='gm-alert gm-'+type;
+  el.innerHTML='<i class="fas fa-'+(type==='ok'?'check-circle':type==='warn'?'exclamation-triangle':'exclamation-circle')+'"></i><span>'+msg+'</span>';
+  el.style.display='flex';
+  clearTimeout(el._t);
+  el._t=setTimeout(()=>el.style.display='none',6000);
+}
+
+function debounce(fn, delay) {
+    let t;
+    return function(...args) {
+        clearTimeout(t);
+        t = setTimeout(() => fn.apply(this, args), delay);
+    };
+}
+const debounced_render = debounce(renderCandidates, 280);
+</script>
+</body></html>
